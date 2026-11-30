@@ -15,6 +15,7 @@ import { Kling_LipSync } from '../../Kling/Kling_LipSync';
 import PrevisV2 from './Actions/Previs/PrevisV2/PrevisV2_Component';
 import { ShotContextMenuWrapper } from './ShotContextMenu';
 import { Kling_GenerateVideoV4 } from '../../Kling/Kling_GenerateVideoV4';
+import { BP_GenAudio } from '../../BytePlus/BP_GenAudio';
 
 interface Props {
   shot: Shot;
@@ -109,7 +110,7 @@ const ShotInfoCard: React.FC<Props> = observer(({ shot }) => {
             <MediaFolderGallery mediaFolder={shot.MediaFolder_genVideo} />
 
           </>,
-          
+
           Kling_Video: <>
             <Kling_GenerateVideoV4 shot={shot} />
             <Kling_GenerateVideo shot={shot} />
@@ -118,7 +119,8 @@ const ShotInfoCard: React.FC<Props> = observer(({ shot }) => {
             <TaskContainer tasksJson={shot.tasksJson!} />
             <MediaFolderGallery mediaFolder={shot.MediaFolder_genVideo} />
 
-          </>
+          </>,
+          SeedAudio: <> <BP_GenAudio shot={shot} />          </>
           ,
           Kling_LipSync: <>
             <Kling_LipSync shot={shot} />

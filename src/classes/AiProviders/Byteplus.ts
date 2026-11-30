@@ -389,6 +389,261 @@ export class SeedanceAI implements AIProvider {
         return null;
     }
 
+
+    // ================= GENERATE AUDIO =================
+    public static async generateAudio(options: {
+        text: string;
+        model?: string;
+        video?: string;
+        audios?: string[];
+        output_format?: "wav" | "mp3" | "pcm" | "ogg_opus";
+        audio_config?: {
+            sample_rate?: 8000 | 16000 | 24000 | 32000 | 44100 | 48000;
+            speech_rate?: number;
+            loudness_rate?: number;
+            pitch_rate?: number;
+        };
+    }) {
+        const {
+            text,
+            model = "dola-seed-audio-1-5-261128",
+            video,
+            audios = [],
+            output_format = "wav",
+            audio_config,
+        } = options;
+
+        // Validation
+        if (!text?.trim()) {
+            throw new Error("Text is required for audio generation");
+        }
+
+        if (audios.length > 6) {
+            throw new Error("Maximum 6 reference audios allowed");
+        }
+
+        if (audios.some(url => !url?.trim())) {
+            throw new Error("Invalid reference audio URL");
+        }
+
+        if (video !== undefined && !video.trim()) {
+            throw new Error("Invalid reference video URL");
+        }
+
+        const config = {
+            sample_rate: audio_config?.sample_rate,
+            speech_rate: audio_config?.speech_rate,
+            loudness_rate: audio_config?.loudness_rate,
+            pitch_rate: audio_config?.pitch_rate,
+        };
+
+        // Validate audio configuration
+        if (
+            config.speech_rate !== undefined &&
+            (config.speech_rate < -50 || config.speech_rate > 100)
+        ) {
+            throw new Error("speech_rate must be between -50 and 100");
+        }
+
+        if (
+            config.loudness_rate !== undefined &&
+            (config.loudness_rate < -50 || config.loudness_rate > 100)
+        ) {
+            throw new Error("loudness_rate must be between -50 and 100");
+        }
+
+        if (
+            config.pitch_rate !== undefined &&
+            (config.pitch_rate < -12 || config.pitch_rate > 12)
+        ) {
+            throw new Error("pitch_rate must be between -12 and 12");
+        }
+
+        if (
+            output_format === "ogg_opus" &&
+            config.sample_rate !== undefined &&
+            config.sample_rate !== 48000
+        ) {
+            throw new Error("ogg_opus only supports 48000 Hz");
+        }
+
+        // Build content
+        const content: any[] = [
+            {
+                type: "text",
+                text: text.trim(),
+            },
+        ];
+
+        // Add reference audios
+        for (const url of audios) {
+            content.push({
+                type: "audio_url",
+                audio_url: {
+                    url: url.trim(),
+                },
+                role: "reference_audio",
+            });
+        }
+
+        // Add reference video
+        if (video) {
+            content.push({
+                type: "video_url",
+                video_url: {
+                    url: video.trim(),
+                },
+                role: "reference_video",
+            });
+        }
+
+        // Build payload
+        const payload: any = {
+            model,
+            content,
+            output_format,
+        };
+
+        // Include only provided audio configuration
+        const filteredConfig = Object.fromEntries(
+            Object.entries(config).filter(
+                ([, value]) => value !== undefined
+            )
+        );
+
+        if (Object.keys(filteredConfig).length > 0) {
+            payload.audio_config = filteredConfig;
+        }
+
+        console.log("[SEEDANCE] Generating Audio:", payload);
+
+        const task_type = video ? "videoDubbing" : "text2audio";
+
+        const data = await postToWorker(
+            payload,
+            "seedance/generate_audio",
+            { model, task_type }
+        );
+
+        console.log("[SEEDANCE] Audio response:", data);
+
+
+        return {
+            id: data?.id || data?.task_id || null,
+            raw: data,
+        };
+    }
+    // ================= VIDEO DUBBING / TRANSLATION =================
+    public static async dubVideo(options: {
+        video: string;
+        target_language:
+        | "zh" | "en" | "ja" | "ko" | "de" | "fr"
+        | "pt-BR" | "th" | "id" | "vi" | "ms" | "fil"
+        | "it" | "ru" | "nl" | "pl" | "tr" | "sv"
+        | "es-ES" | "es-MX" | "ar" | "pt-PT" | "fi"
+        | "da" | "no" | "cs" | "hu" | "el" | "ro" | "hi";
+        model?: string;
+        glossaries?: {
+            source: string;
+            target: string;
+        }[];
+    }) {
+        const {
+            video,
+            target_language,
+            model = "dola-seed-audio-1-5-261128",
+            glossaries = [],
+        } = options;
+
+        // Validation
+        if (!video?.trim()) {
+            throw new Error("Source video URL is required");
+        }
+
+        if (!target_language?.trim()) {
+            throw new Error("Target language is required");
+        }
+
+        const supportedLanguages = [
+            "zh", "en", "ja", "ko", "de", "fr",
+            "pt-BR", "th", "id", "vi", "ms", "fil",
+            "it", "ru", "nl", "pl", "tr", "sv",
+            "es-ES", "es-MX", "ar", "pt-PT", "fi",
+            "da", "no", "cs", "hu", "el", "ro", "hi",
+        ];
+
+        if (!supportedLanguages.includes(target_language)) {
+            throw new Error(
+                `Unsupported target language: ${target_language}`
+            );
+        }
+
+        if (!Array.isArray(glossaries)) {
+            throw new Error("Glossaries must be an array");
+        }
+
+        if (
+            glossaries.some(
+                item =>
+                    !item?.source?.trim() ||
+                    !item?.target?.trim()
+            )
+        ) {
+            throw new Error("Invalid glossary entry");
+        }
+
+        // Build content
+        const content = [
+            {
+                type: "video_url",
+                video_url: {
+                    url: video.trim(),
+                },
+                role: "dubbing_video",
+            },
+        ];
+
+        // Build dubbing configuration
+        const dubbing_config: any = {
+            target_language,
+        };
+
+        // Include optional glossaries
+        if (glossaries.length > 0) {
+            dubbing_config.glossaries = glossaries.map(item => ({
+                source: item.source.trim(),
+                target: item.target.trim(),
+            }));
+        }
+
+        // Build payload
+        const payload = {
+            model,
+            content,
+            dubbing_config,
+        };
+
+        console.log("[SEEDANCE] Dubbing Video:", payload);
+
+        const data = await postToWorker(
+            payload,
+            "seedance/generate_audio",
+            {
+                model,
+                task_type: "videoDubbing",
+            }
+        );
+
+        console.log("[SEEDANCE] Video dubbing response:", data);
+
+        return {
+            id: data?.id || data?.task_id || null,
+            raw: data,
+        };
+    }
+
+
+    // END CLASS
 }
 
 

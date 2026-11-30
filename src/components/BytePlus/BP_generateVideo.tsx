@@ -39,7 +39,6 @@ export const BytePlus_GenerateVideo: React.FC<BytePlus_GenerateVideoProps> = obs
     const use_first_frame_field = `gen_options/seedance/use_start_end_frames`
     const use_first_frame = shot.shotJson?.getField(use_first_frame_field) ?? false;
 
-
     return (
         <>
             <Stack direction="horizontal" className="mb-1">
