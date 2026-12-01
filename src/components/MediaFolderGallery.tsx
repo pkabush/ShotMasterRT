@@ -26,6 +26,8 @@ import type { LocalFolder } from "../classes/fileSystem/LocalFolder";
 import type { Project } from "../classes/Project";
 import { MediaContextMenu } from "./MediaComponents/LocalMedia/LocalMediaContextMenu";
 import { LocalMediaProvider } from "./MediaComponents/LocalMedia/LocalMediaContext";
+import { LocalAudio } from "../classes/fileSystem/LocalAudio";
+import { LocalAudioEditWindow } from "./MediaFolder/EditWindows/AudioEditWindow";
 
 interface MediaFolderGalleryProps {
     mediaFolder: MediaFolder | null;
@@ -94,7 +96,7 @@ export const MediaFolderGallery: React.FC<MediaFolderGalleryProps> = observer(
                     }
                     editWindow={
                         showEditWindow ? (
-                            <     >
+                            <>
                                 {/**IMAGE EDIT*/}
                                 {
                                     mediaFolder.selectedMedia instanceof LocalImage ? (
@@ -113,11 +115,8 @@ export const MediaFolderGallery: React.FC<MediaFolderGalleryProps> = observer(
                                                 localVideo={mediaFolder.selectedMedia as LocalVideo} // must be LocalVideo
                                                 onVideoTaskCreated={async (task_info) => {
                                                     console.log("Video task created:", task_info);
-
                                                     const shot = mediaFolder.shot as Shot;
-                                                    //const task =
                                                     shot.tasksJson!.addTask(task_info.id, { provider: ai_providers.KLING, workflow: task_info.workflow, geninfo: task_info.geninfo })
-
                                                 }}
                                                 onClose={() => mediaFolder.setSelectedMedia(null)}
                                                 reference_images={
@@ -129,6 +128,11 @@ export const MediaFolderGallery: React.FC<MediaFolderGalleryProps> = observer(
                                         </>
                                     ) : null
                                 }
+                                {/* VIDEO EDIT*/}
+                                {mediaFolder.selectedMedia instanceof LocalAudio
+                                    && <LocalAudioEditWindow localAudio={mediaFolder.selectedMedia as LocalAudio} />}
+
+
 
                             </>) : null
                     }

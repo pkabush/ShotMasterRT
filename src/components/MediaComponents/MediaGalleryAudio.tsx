@@ -1,11 +1,10 @@
-// MediaGalleryAudio.tsx
 import React, { useEffect, useState } from 'react';
 import { LocalAudio } from '../../classes/fileSystem/LocalAudio';
 
 interface Props {
   localAudio: LocalAudio;
-  height?: number;          // height of audio player
-  width?: number;           // width of container
+  height?: number;
+  width?: number;
   onClick?: () => void;
   autoPlay?: boolean;
   loop?: boolean;
@@ -20,6 +19,52 @@ const MediaGalleryAudio: React.FC<Props> = ({
   autoPlay = false,
   loop = false,
   muted = false,
+}) => {
+  return (
+    <div
+      className="position-relative d-inline-flex flex-column align-items-center justify-content-center"
+      style={{
+        height,
+        width,
+        cursor: 'pointer',
+        paddingTop: '20px',
+        paddingLeft: '5px',
+        paddingRight: '5px',
+        paddingBottom: '5px',
+      }}
+      onClick={onClick}
+    >
+      <div
+        className="text-center text-truncate w-100"
+        style={{ fontSize: '0.8rem', marginBottom: '5px' }}
+        title={localAudio.name}
+      >
+        {localAudio.name}
+      </div>
+
+      <LocalAudioComponent
+        localAudio={localAudio}
+        controls
+        autoPlay={autoPlay}
+        loop={loop}
+        muted={muted}
+        style={{ width: '100%', height: '50px' }}
+      />
+    </div>
+  );
+};
+
+export default MediaGalleryAudio;
+
+
+
+interface LocalAudioComponentProps extends React.AudioHTMLAttributes<HTMLAudioElement> {
+  localAudio: LocalAudio;
+}
+
+export const LocalAudioComponent: React.FC<LocalAudioComponentProps> = ({
+  localAudio,
+  ...audioProps
 }) => {
   const [url, setUrl] = useState<string | null>(null);
 
@@ -43,50 +88,8 @@ const MediaGalleryAudio: React.FC<Props> = ({
     };
   }, [localAudio]);
 
-  return (
-    <div
-      className="position-relative d-inline-flex flex-column align-items-center justify-content-center"
-      style={{
-        height: height, // extra space for name label and top padding
-        width,
-        cursor: 'pointer',
-        paddingTop: '20px', // <-- added padding to push content down
-        paddingLeft: '5px',
-        paddingRight: '5px',
-        paddingBottom: '5px',
-      }}
-      onClick={onClick}
-    >
-      {/* Audio name */}
-      <div
-        className="text-center text-truncate w-100"
-        style={{ fontSize: '0.8rem', marginBottom: '5px' }}
-        title={localAudio.name}
-      >
-        {localAudio.name}
-      </div>
-
-      {/* Audio player */}
-      {url ? (
-        <audio
-          src={url}
-          controls
-          autoPlay={autoPlay}
-          loop={loop}
-          muted={muted}
-          style={{ width: '100%', height:'50px' }}
-        />
-      ) : (
-        <div
-          className="d-flex align-items-center justify-content-center border rounded w-100"
-          style={{ height }}
-        >
-          Loading...
-        </div>
-      )}
-
-    </div>
-  );
+  if (!url) return null;
+  return (<audio      {...audioProps} src={url} />);
 };
 
-export default MediaGalleryAudio;
+

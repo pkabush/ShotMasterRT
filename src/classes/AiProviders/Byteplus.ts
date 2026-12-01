@@ -641,6 +641,71 @@ export class SeedanceAI implements AIProvider {
             raw: data,
         };
     }
+    // ================= STEM SEPARATION =================
+    public static async stemSeparateAudio(options: {
+        audio: string;
+        model?: string;
+        prompt?: string;
+    }) {
+        const {
+            audio,
+            model = "dola-seed-audio-1-5-261128",
+            prompt = "Split this audio into separate tracks for vocals, sound effects, and background music, and provide the name and content description for each track.",
+        } = options;
+
+        // Validation
+        if (!audio?.trim()) {
+            throw new Error("Source audio URL is required");
+        }
+
+        if (!prompt?.trim()) {
+            throw new Error("Separation prompt is required");
+        }
+
+        // Build content
+        const content = [
+            {
+                type: "text",
+                text: prompt.trim(),
+            },
+            {
+                type: "audio_url",
+                audio_url: {
+                    url: audio.trim(),
+                },
+                role: "separate_audio",
+            },
+        ];
+
+        // Build payload
+        const payload = {
+            model,
+            content,
+        };
+
+        console.log("[SEEDANCE] Separating Audio:", payload);
+
+        const data = await postToWorker(
+            payload,
+            "seedance/generate_audio",
+            {
+                model,
+                task_type: "stemSeparation",
+            }
+        );
+
+        console.log("[SEEDANCE] Audio separation response:", data);
+
+        return {
+            id: data?.id || data?.task_id || null,
+            raw: data,
+        };
+    }
+
+
+
+
+
 
 
     // END CLASS

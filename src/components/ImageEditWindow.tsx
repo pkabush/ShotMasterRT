@@ -25,7 +25,7 @@ import { WorkflowImageModelSelect } from "../classes/AiProviders/AI_Generic_Comp
 import { flipImageBlobHorizontally, resizeImageToFit } from "./Scene/Shot/Actions/Previs/ImageSplitUtils";
 import SimpleSelect from "./Atomic/SimpleSelect";
 import type { LocalMedia } from "../classes/fileSystem/LocalMedia";
-import type { LocalFile } from "../classes/fileSystem/LocalFile";
+import type { LocalFileProps } from "./PropsGeneric";
 
 interface ImageEditWindowProps {
   localImage: LocalImage;
@@ -301,7 +301,7 @@ const ImageEditWindow: React.FC<ImageEditWindowProps> = observer(({
                   <br />
                   Modified: {localImage.formattedLastModified} | {localImage.lastModifiedDays} days ago
                   <br />
-                  <RenameFile localImage={localImage} />
+                  <RenameFile localFile={localImage} />
                   <FlipImageButton localImage={localImage} />
                   <SetStoryboardIndex localImage={localImage} />
                   <br />
@@ -382,17 +382,14 @@ const ResizeToFit: React.FC<ImageUtilsProps> = observer(({ localImage }) => {
 });
 
 
-interface RenameFileProps {
-  localImage: LocalFile;
-}
 
-const RenameFile: React.FC<RenameFileProps> = observer(({ localImage }) => {
+export const RenameFile: React.FC<LocalFileProps> = observer(({ localFile }) => {
   return (
     <Button size="sm" variant="outline-warning"
       onClick={() => {
-        const name = window.prompt('Enter new name:', localImage.name);
+        const name = window.prompt('Enter new name:', localFile.name);
         if (!name?.trim()) return;
-        localImage.rename(name);
+        localFile.rename(name);
       }}
     >
       Rename
