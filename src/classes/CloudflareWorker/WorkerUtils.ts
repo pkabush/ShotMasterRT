@@ -8,7 +8,8 @@ export async function postToWorker(
     payload: any,
     subpath: string,
     additional_url_params: Record<string, string> = {},
-    responseType: "json" | "blob" = "json",
+    responseType: "json" | "blob" | "stream" = "json",
+    signal?: AbortSignal,
 ) {
     try {
         const debug_log = useDebugStore.getState().debug_log ? "true" : "false";
@@ -21,7 +22,7 @@ export async function postToWorker(
             username,
             debug_log,
             ...additional_url_params,
-        });               
+        });
 
         const headers: Record<string, string> = {};
 
@@ -39,6 +40,7 @@ export async function postToWorker(
             headers,
             body,
             credentials: "include",
+            signal,
         });
 
         if (!res.ok) {
@@ -49,8 +51,13 @@ export async function postToWorker(
         const headerCost = res.headers.get("x-cost");
         const headerProvider = res.headers.get("x-provider");
         const headerTaskId = res.headers.get("x-task-id");
+
         console.log("Headers", headerCost, headerProvider, headerTaskId);
 
+        // Return raw response for streaming.
+        if (responseType === "stream") {
+            return res;
+        }
 
         // Return binary response when requested.
         if (responseType === "blob") {
@@ -68,8 +75,8 @@ export async function postToWorker(
             );
         }
 
-
         return response;
+
     } catch (err) {
         console.error(`Worker error (${subpath})`, err);
         throw err;

@@ -36,8 +36,8 @@ export const BytePlus_MediaKitVideo: React.FC<LocalVideoProps> = observer(({ loc
                 }
 
                 console.log("[ENCHANCE] Payload", payload);
-
-                const res = await MediaKitAI.enhanceVideo({ video_url: video_url });
+                
+                const res = await MediaKitAI.enhanceVideo(payload);
                 console.log("[ENCHANCE Video] res", res);
 
                 if (!res) return;
@@ -57,7 +57,7 @@ export const BytePlus_MediaKitVideo: React.FC<LocalVideoProps> = observer(({ loc
                 field="settings/mediakit/tool_version"
                 localJson={localVideo.mediaJson}
                 default_val="standard"
-                values={["standard", "pro"]}
+                values={["standard", "professional"]}
             />
 
             <EditableJsonOptionSelect

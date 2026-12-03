@@ -1,16 +1,14 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
-import { Project } from "../classes/Project";
 import GenericTextEditor from "./GenericTextEditor";
 import TabsContainer from "./TabsContainer";
 import SimpleButton from "./Atomic/SimpleButton";
 import { ArtbookGenView } from "./Artbook/ArtbookView";
+import type { ProjectProps } from "./PropsGeneric";
+import { VoiceOverView } from "./ContentViews/ScriptView/VoiceoverView";
 
-interface ScriptViewProps {
-  project: Project;
-}
 
-export const ScriptView: React.FC<ScriptViewProps> = observer(({ project }) => {
+export const ScriptView: React.FC<ProjectProps> = observer(({ project }) => {
   if (!project.script) {
     return <div>No script loaded in project.</div>;
   }
@@ -70,7 +68,8 @@ export const ScriptView: React.FC<ScriptViewProps> = observer(({ project }) => {
             />
           ),
           Scenes: <TabsContainer tabs={sceneTabs} />,
-          Generation:  <ArtbookGenView artbook={project.artbook!} />,
+          Generation: <ArtbookGenView artbook={project.artbook!} />,
+          Voiceover: <VoiceOverView project={project} />
         }}
       />
     </div>

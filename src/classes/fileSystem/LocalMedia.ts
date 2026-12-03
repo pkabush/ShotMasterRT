@@ -279,6 +279,7 @@ export class LocalMedia extends LocalFile {
     return response.Result.Id;
   }
 
+
   async getUrlObject(): Promise<string> {
     if (this.urlObject) return this.urlObject; // already loaded
     if (this._urlPromise) return this._urlPromise; // already loading
@@ -287,8 +288,10 @@ export class LocalMedia extends LocalFile {
     this._urlPromise = (async () => {
       try {
         const file = await this.getFile();
+        
         // Revoke old URL if any
-        if (this.urlObject) URL.revokeObjectURL(this.urlObject);
+        //if (this.urlObject) URL.revokeObjectURL(this.urlObject);
+
         const objectUrl = URL.createObjectURL(file);
         runInAction(() => { this.urlObject = objectUrl; });
       } catch (err) {

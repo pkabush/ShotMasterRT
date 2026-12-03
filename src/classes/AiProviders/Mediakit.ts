@@ -11,7 +11,7 @@ export type MediaKitEnhanceOptions = {
     video_url: string;
     scene?: MediaKitScene;
     resolution?: string;
-    tool_version?: "standard" | "pro";
+    tool_version?: "standard" | "professional";
     enhance_style?: string;
 };
 

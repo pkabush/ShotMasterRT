@@ -173,6 +173,7 @@ export class Project extends LocalFolder {
 
   scenesLocalFolder: LocalFolder | null = null;
   nodeTreeLocalFolder: LocalFolder | null = null;
+  voiceoverLocalFolder: LocalFolder | null = null;
 
   constructor(parentFolder: FileSystemDirectoryHandle, userSettingsDB: UserSettingsDB) {
     console.log("[Project] OPENING PROJECT", parentFolder);
@@ -281,6 +282,11 @@ export class Project extends LocalFolder {
       this.nodeTreeLocalFolder = await LocalFolder.open(this, "NodeTree", LocalFolder);
       this.nodeTreeLocalFolder.load_subfolders()
       this.nodeTreeLocalFolder.load_files()
+
+      // Load VoiceoverFolder
+      this.voiceoverLocalFolder = await LocalFolder.open(this, "Voiceover", LocalFolder);
+      this.voiceoverLocalFolder.load_subfolders()
+      this.voiceoverLocalFolder.load_files()
 
 
     } catch (err) {

@@ -62,7 +62,7 @@ export const BP_GenAudio: React.FC<ShotProps> = observer(({ shot }) => {
                         console.log("Raw response:", result.raw);
 
                         if (result.raw.content.audios[0]) {
-                            console.log(result.raw.content.audios[0].r2url);                            
+                            console.log(result.raw.content.audios[0].r2url);
                             const res_media = await shot.MediaFolder_results!.downloadFromUrl(result.raw.content.audios[0].r2url, result.id) as LocalAudio;
                             console.log(res_media);
                         }
@@ -74,6 +74,19 @@ export const BP_GenAudio: React.FC<ShotProps> = observer(({ shot }) => {
                         runInAction(() => { shot.is_submitting_video = false; });
                     }
                 }}>Generate</Button >
+
+            {/** 
+            <Button size="sm" variant="outline-success" onClick={async () => {
+
+                const audioBlob = await SeedanceAI.generateTTSComplete({
+                    voice_id: "multi_male_yangguangjieshuonan_v3_uranus_bigtts",
+                    text: shot.shotJson?.getField("audio_prompt"),
+                });
+
+                LocalAudio.fromBlob(audioBlob,shot.MediaFolder_results!, "tts");
+
+            }}>TTS</Button>
+            */}
 
             <EditableJsonOptionSelect field="settings/seed_audio/output_format" localJson={shot.shotJson} default_val="wav"
                 values={["wav", "mp3", "pcm", "ogg_opus"]}

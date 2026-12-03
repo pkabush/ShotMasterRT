@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { LocalAudio } from '../../classes/fileSystem/LocalAudio';
+import { observer } from 'mobx-react-lite';
 
 interface Props {
   localAudio: LocalAudio;
@@ -58,38 +59,23 @@ export default MediaGalleryAudio;
 
 
 
-interface LocalAudioComponentProps extends React.AudioHTMLAttributes<HTMLAudioElement> {
+
+interface LocalAudioComponentProps
+  extends React.AudioHTMLAttributes<HTMLAudioElement> {
   localAudio: LocalAudio;
 }
 
-export const LocalAudioComponent: React.FC<LocalAudioComponentProps> = ({
-  localAudio,
-  ...audioProps
-}) => {
-  const [url, setUrl] = useState<string | null>(null);
+export const LocalAudioComponent = observer(
+    React.forwardRef<HTMLAudioElement, LocalAudioComponentProps>(
+        ({ localAudio, ...audioProps }, ref) => {
+            useEffect(() => {
+                localAudio.getUrlObject();
+            }, [localAudio]);
 
-  useEffect(() => {
-    let mounted = true;
+            const url = localAudio.urlObject;
+            if (!url) return null;
 
-    const loadUrl = async () => {
-      try {
-        const objectUrl = await localAudio.getUrlObject();
-        if (mounted && objectUrl) setUrl(objectUrl);
-      } catch (err) {
-        console.error('Error loading LocalAudio', err);
-      }
-    };
-
-    loadUrl();
-
-    return () => {
-      mounted = false;
-      localAudio.revokeUrl();
-    };
-  }, [localAudio]);
-
-  if (!url) return null;
-  return (<audio      {...audioProps} src={url} />);
-};
-
-
+            return <audio {...audioProps} ref={ref} src={url} />;
+        }
+    )
+);

@@ -29,6 +29,94 @@ export const SEEDANCE_CALLBACK_URL =
         : `https://shotmasterworker.kabushpavel.workers.dev/`;
 
 
+/*
+export type TTSRequest = {
+    text?: string;
+    ssml?: string;
+    model_id?: string;
+    language_code?: string;
+
+    output_format?: {
+        format?: "mp3" | "pcm" | "ogg_opus";
+        sample_rate?: number;
+        bit_rate?: number;
+    };
+
+    voice_settings?: {
+        speed?: number;
+        volume?: number;
+        pitch?: number;
+        instructions?: string[];
+        similarity_boost?: boolean;
+    };
+
+    enable_subtitle?: boolean;
+    pronunciation_dictionary?: {
+        tone?: string[];
+    };
+
+    session_id?: string;
+    text_normalization?: boolean;
+    enable_markdown_filter?: boolean;
+    silence_duration?: number;
+};
+
+export type TTSEvent =
+    | {
+        event: "ready";
+        session_id: string;
+    }
+    | {
+        event: "audio";
+        audio: string;
+    }
+    | {
+        event: "alignment";
+        text: string;
+        words: {
+            word: string;
+            startTime: number;
+            endTime: number;
+            phonemes: any[];
+        }[];
+    }
+    | {
+        event: "final";
+        is_final: boolean;
+        reason: string;
+    }
+    | {
+        event: "error";
+        error: {
+            type: string;
+            code: string;
+            message: string;
+            param?: string | null;
+            request_id?: string;
+        };
+    };
+
+
+export type TTSRequestOptions = {
+    voice_id: string;
+    text?: string;
+    ssml?: string;
+    model_id?: string;
+    language_code?: string;
+    output_format?: TTSRequest["output_format"];
+    voice_settings?: TTSRequest["voice_settings"];
+    enable_subtitle?: boolean;
+    pronunciation_dictionary?: TTSRequest["pronunciation_dictionary"];
+    session_id?: string;
+    text_normalization?: boolean;
+    enable_markdown_filter?: boolean;
+    silence_duration?: number;
+    signal?: AbortSignal;
+};
+*/
+
+
+
 export class SeedanceAI implements AIProvider {
     public static options = {
         video: {
@@ -703,9 +791,167 @@ export class SeedanceAI implements AIProvider {
     }
 
 
+    /*
+    // ================= GENERATE TTS =================
+    public static async *generateTTS(
+        options: TTSRequestOptions
+    ): AsyncGenerator<TTSEvent> {
 
+        const {
+            voice_id,
+            signal,
+            model_id = "dola-seed-tts-3.0",
+            ...body
+        } = options;
 
+        if (!voice_id?.trim()) {
+            throw new Error("Voice ID is required");
+        }
 
+        if ((!body.text && !body.ssml) || (body.text && body.ssml)) {
+            throw new Error("Provide either text or ssml, never both");
+        }
+
+        if (body.text && body.text.length > 10000) {
+            throw new Error("Text cannot exceed 10000 characters");
+        }
+
+        console.log("[TTS] Generating speech:", {
+            voice_id,
+            model_id:model_id,
+            text_length: body.text?.length,
+            enable_subtitle: body.enable_subtitle,
+        });
+
+        console.log("[TTS REQUEST]", body);
+
+        const response = await postToWorker(
+            {
+                ...body,
+                model_id,
+            },
+            `seedance/generate_tts/${encodeURIComponent(voice_id)}`,
+            {},
+            "stream",
+            signal,
+        );
+
+        if (!response.body) {
+            throw new Error("[TTS] Empty response stream");
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+
+        let buffer = "";
+
+        try {
+            while (true) {
+                const { done, value } = await reader.read();
+
+                if (done) break;
+
+                buffer += decoder.decode(value, {
+                    stream: true,
+                });
+
+                const lines = buffer.split("\n");
+                buffer = lines.pop() || "";
+
+                for (const line of lines) {
+                    if (!line.trim()) continue;
+
+                    let event: TTSEvent;
+
+                    try {
+                        event = JSON.parse(line);
+                    } catch {
+                        console.error("[TTS] Invalid JSONL:", line);
+                        continue;
+                    }
+
+                    yield event;
+
+                    if (
+                        event.event === "final" ||
+                        event.event === "error"
+                    ) {
+                        return;
+                    }
+                }
+            }
+
+            // Process remaining buffered data
+            buffer += decoder.decode();
+
+            if (buffer.trim()) {
+                const event = JSON.parse(buffer) as TTSEvent;
+                yield event;
+            }
+
+        } finally {
+            reader.releaseLock();
+        }
+    }
+    // ================= GENERATE COMPLETE TTS =================
+    public static async generateTTSComplete(
+        options: TTSRequestOptions
+    ): Promise<Blob> {
+        const audioChunks: Uint8Array[] = [];
+
+        for await (const event of this.generateTTS(options)) {
+            switch (event.event) {
+                case "audio": {
+                    const binary = atob(event.audio);
+                    const bytes = new Uint8Array(binary.length);
+
+                    for (let i = 0; i < binary.length; i++) {
+                        bytes[i] = binary.charCodeAt(i);
+                    }
+
+                    audioChunks.push(bytes);
+                    break;
+                }
+
+                case "error":
+                    throw new Error(
+                        event.error.message || "TTS generation failed"
+                    );
+
+                case "final":
+                    break;
+            }
+        }
+
+        if (audioChunks.length === 0) {
+            throw new Error("TTS returned no audio data");
+        }
+
+        const totalLength = audioChunks.reduce(
+            (total, chunk) => total + chunk.length,
+            0
+        );
+
+        const combined = new Uint8Array(totalLength);
+        let offset = 0;
+
+        for (const chunk of audioChunks) {
+            combined.set(chunk, offset);
+            offset += chunk.length;
+        }
+
+        const format = options.output_format?.format;
+
+        const mimeType =
+            format === "ogg_opus"
+                ? "audio/ogg"
+                : format === "pcm"
+                    ? "audio/pcm"
+                    : "audio/mpeg";
+
+        return new Blob([combined], { type: mimeType });
+    }
+    */
 
 
     // END CLASS
