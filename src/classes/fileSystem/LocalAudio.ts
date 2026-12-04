@@ -4,6 +4,7 @@ import type { LocalFolder } from './LocalFolder';
 // LocalAudio.ts
 export class LocalAudio extends LocalMedia {
   base64Data: { rawBase64: string; mime: string } | null = null; // cache for Base64 + MIME
+  assetType: string = "Audio";
 
   // Returns Base64 string and MIME, caching it
   async getBase64(): Promise<{ rawBase64: string; mime: string }> {

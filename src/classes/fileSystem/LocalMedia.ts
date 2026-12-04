@@ -22,6 +22,8 @@ export class LocalMedia extends LocalFile {
   _width: number | null = null;
   _height: number | null = null;
 
+  assetType: string = "Image";
+
   // internal promise
   private _urlPromise: Promise<string> | null = null;
 
@@ -262,7 +264,7 @@ export class LocalMedia extends LocalFile {
       {
         GroupId: "group-20261008200229-n6nmh",
         URL: url,
-        AssetType: "Image",
+        AssetType: this.assetType,
         Moderation: { Strategy: "Skip" },
       },
       "seedance/asset",

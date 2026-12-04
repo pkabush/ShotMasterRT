@@ -113,12 +113,12 @@ export const SeedanceNode = memo(
                     // Audio Refs
                     if (reference instanceof LocalAudio) {
                         const base64 = await reference.getBase64();
-                        SeedanceAI.audioMsg(
+                        const msg = SeedanceAI.audioMsg(
                             `data:${base64.mime};base64,${base64.rawBase64}`,
                         );
+                        content.push(msg);
                     }
                 }
-
 
                 // Generate Video
                 console.log(`[Sedance NODE] generate Video`);

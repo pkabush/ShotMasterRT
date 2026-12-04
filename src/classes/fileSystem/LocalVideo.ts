@@ -13,7 +13,8 @@ export interface LocalVideoPreview {
 // LocalVideo.ts
 export class LocalVideo extends LocalMedia {
   base64Data: { rawBase64: string; mime: string } | null = null; // cache for Base64 + MIME
-
+  assetType: string = "Video";
+  
   // In-memory video previews
   previewFrames: LocalVideoPreview[] = [];
 
