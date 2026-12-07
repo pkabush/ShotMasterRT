@@ -160,6 +160,7 @@ export const SettingsView: React.FC<SettingsViewProps> = observer(({ project }) 
       </div>
 
       <br />
+      { /**
       <StringEditField
         label="HOPSHOT API KEY"
         value={userSettingsDB.data.api_keys.HOPSHOT_API_KEY || ""}
@@ -167,6 +168,7 @@ export const SettingsView: React.FC<SettingsViewProps> = observer(({ project }) 
           await userSettingsDB.update(data => { data.api_keys.HOPSHOT_API_KEY = newValue; });
         }}
       />
+       */}
 
     </div>
   );

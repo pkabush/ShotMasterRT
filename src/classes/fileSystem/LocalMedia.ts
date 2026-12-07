@@ -24,6 +24,8 @@ export class LocalMedia extends LocalFile {
 
   assetType: string = "Image";
 
+  bp_Uploaded: boolean = false;
+
   // internal promise
   private _urlPromise: Promise<string> | null = null;
 
@@ -44,6 +46,7 @@ export class LocalMedia extends LocalFile {
       urlObject: observable,
       web_url: observable,
       mediaJson: observable,
+      bp_Uploaded: observable,
 
       _width: observable,
       _height: observable,
@@ -158,8 +161,12 @@ export class LocalMedia extends LocalFile {
     }
   }
 
+  get r2url() {
+    return this.mediaJson?.getField("R2_url");
+  }
+
   async uploadToR2(): Promise<string> {
-    const r2_url = this.mediaJson?.getField("R2_url");
+    const r2_url = this.r2url;
 
     if (r2_url) {
       const exists = await this.isR2FileAvailable();
@@ -251,10 +258,16 @@ export class LocalMedia extends LocalFile {
 
     console.log("Byteplus Asset Check RES", response);
 
-    if (response.Result.Status === "Active")
-      return true;
-    else
-      return false;
+    const uploaded = response.Result.Status === "Active"
+    runInAction(() => {this.bp_Uploaded = uploaded;})    
+
+    return uploaded;
+
+
+  }
+
+  get bytePlusUrl() {
+    return this.mediaJson?.getField("byteplus_id");
   }
 
   async uploadToByteplus(): Promise<string> {
@@ -281,7 +294,6 @@ export class LocalMedia extends LocalFile {
     return response.Result.Id;
   }
 
-
   async getUrlObject(): Promise<string> {
     if (this.urlObject) return this.urlObject; // already loaded
     if (this._urlPromise) return this._urlPromise; // already loading
@@ -290,7 +302,7 @@ export class LocalMedia extends LocalFile {
     this._urlPromise = (async () => {
       try {
         const file = await this.getFile();
-        
+
         // Revoke old URL if any
         //if (this.urlObject) URL.revokeObjectURL(this.urlObject);
 
@@ -344,7 +356,7 @@ export class LocalMedia extends LocalFile {
     if (this.hasTag(tag)) { this.removeTag(tag); }
     else { this.addTag(tag); }
   }
-  
+
   async openInNewTab() {
     try {
       const url = await this.getUrlObject();

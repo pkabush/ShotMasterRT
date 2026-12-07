@@ -35,9 +35,7 @@ const TaskInfoCard: React.FC<Props> = observer(({ task, show_path = false }) => 
     const url = task.data?.url;
 
     const onDelete = useCallback(() => {
-        if (window.confirm(`Delete task ${task.id}?`)) {
-            task.delete();
-        }
+        if (window.confirm(`Delete task ${task.id}?`)) { task.delete(); }
     }, [task])
 
     return (
@@ -104,7 +102,6 @@ ${task.data.status_message ?? "No status message"}
                                     {task.data.cost.toFixed(2)}$
                                 </Badge>
                             </>}
-
 
                             {/**
                             {url && <Button size="sm" variant="outline-success" onClick={async () => {
@@ -176,8 +173,8 @@ ${task.data.status_message ?? "No status message"}
                             // Generate Video
                             const result = await SeedanceAI.renderDraft({
                                 draft_id: task.data.id,
-                                model: task.data.geninfo.model,      
-                                generate_audio: task.data.geninfo.generate_audio ,                          
+                                model: task.data.geninfo.model,
+                                generate_audio: task.data.geninfo.generate_audio,
                             });
 
                             if (!result) return;

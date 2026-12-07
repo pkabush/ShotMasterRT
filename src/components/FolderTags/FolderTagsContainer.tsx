@@ -11,9 +11,10 @@ import { MediaPreviewSmall } from "../MediaComponents/MediaPreviewSmall";
 import { LocalMedia } from "../../classes/fileSystem/LocalMedia";
 import type { Tags } from "../../classes/Tags";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowDown, faArrowUp, faImages, faTrashCan } from "@fortawesome/free-solid-svg-icons";
+import { faArrowDown, faArrowUp, faCloud, faImages, faTrashCan } from "@fortawesome/free-solid-svg-icons";
 import { MediaContextMenu } from "../MediaComponents/LocalMedia/LocalMediaContextMenu";
 import { LocalMediaProvider } from "../MediaComponents/LocalMedia/LocalMediaContext";
+import type { LocalMediaProps } from "../PropsGeneric";
 
 interface TagsContainerProps {
     tags: Tags | null;
@@ -123,11 +124,16 @@ export const TagsFolderContainer: React.FC<TagsContainerProps> = observer(({
                                                     </LocalMediaProvider>
                                             }
 
+                                            {/**BP Status Tag */}
+                                            <div className="ms-auto mx-2">
+                                                { media && <BPStatusTag localMedia={media} />}
+                                            </div>
+
                                             <Button
                                                 size="sm"
                                                 variant="outline-secondary"
                                                 onClick={() => tags.moveTag(tag, -1)}
-                                                className="ms-auto">
+                                            >
                                                 <FontAwesomeIcon icon={faArrowUp} />
                                             </Button>
 
@@ -138,6 +144,8 @@ export const TagsFolderContainer: React.FC<TagsContainerProps> = observer(({
                                             >
                                                 <FontAwesomeIcon icon={faArrowDown} />
                                             </Button>
+
+
 
 
                                             <Button
@@ -239,3 +247,18 @@ export const TagsFolderContainer: React.FC<TagsContainerProps> = observer(({
 
 
 
+
+export const BPStatusTag: React.FC<LocalMediaProps> = observer(({ localMedia }) => {
+    if (!localMedia?.bytePlusUrl) return null;
+
+    return (
+        <FontAwesomeIcon
+            icon={faCloud}
+            color={localMedia.bp_Uploaded ? "green" : "grey"}
+            style={{ cursor: "pointer" }}
+            onClick={async () => {
+                console.log(await localMedia.getByteplusAssetStatus());
+            }}
+        />
+    );
+});

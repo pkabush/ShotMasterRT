@@ -158,6 +158,7 @@ export class Project extends LocalFolder {
     return Project._instance;
   }
 
+  loading: boolean = false;
   artbook: Artbook | null = null;
   script: Script | null = null;         // <--- Added
   userSettingsDB: UserSettingsDB;
@@ -172,7 +173,6 @@ export class Project extends LocalFolder {
   id = 0;
 
   scenesLocalFolder: LocalFolder | null = null;
-  nodeTreeLocalFolder: LocalFolder | null = null;
   voiceoverLocalFolder: LocalFolder | null = null;
 
   constructor(parentFolder: FileSystemDirectoryHandle, userSettingsDB: UserSettingsDB) {
@@ -191,6 +191,7 @@ export class Project extends LocalFolder {
       selectedPath: observable,
       selectedSubPath: observable,
       costTracker: observable,
+      loading: observable,
       loadFromFolder: action,
       loadScenes: action,
       setView: action,
@@ -205,7 +206,7 @@ export class Project extends LocalFolder {
     });
   }
 
-  get scenes() {    
+  get scenes() {
     return this.scenesLocalFolder?.getType(Scene);
   }
 
@@ -213,8 +214,8 @@ export class Project extends LocalFolder {
     return this.projinfo?.getField("canoe_project_name") ?? "";
   }
 
-  set project_name(name:string) {
-    this.projinfo?.updateField("canoe_project_name",name);
+  set project_name(name: string) {
+    this.projinfo?.updateField("canoe_project_name", name);
   }
 
   get scriptmaster() {
@@ -222,25 +223,26 @@ export class Project extends LocalFolder {
   }
 
   async loadFromFolder(handle: FileSystemDirectoryHandle) {
+    console.log("[PROJECT LOADING] Start")
     if (!handle) return;
 
     // Set root directory
     this.handle = handle;
     this.path = "";
+    console.log("[PROJECT LOADING] Loading Timelines Directory")
     this.timelinesDirHandle = await LocalFolder.open(this, 'Timelines');
-    //await this.handle.getDirectoryHandle('Timelines', { create: true });
+    console.log("[PROJECT LOADING] Loading Timelines Directory Complete")
 
     // Update database (recent folders, last opened)
+    console.log("[PROJECT LOADING] Update DB Start")
     const isAlreadyRecent = await Promise.all(
       this.userSettingsDB.data.recentFolders.map(async (h) => {
         try { return await h.isSameEntry(handle); } catch { return false; }
       })
     );
 
-
     runInAction(async () => {
       this.userSettingsDB.data.lastOpenedFolder = handle;
-
       if (!isAlreadyRecent.includes(true)) {
         this.userSettingsDB.data.recentFolders.push(handle);
         this.userSettingsDB.data.recentFolders = this.userSettingsDB.data.recentFolders.slice(-5);
@@ -248,8 +250,10 @@ export class Project extends LocalFolder {
     });
 
     await this.userSettingsDB.save();
+    console.log("[PROJECT LOADING] Update DB Finish")
 
-    const projinfo = await LocalJson.create(this, 'projinfo.json', default_projinfo);    
+    console.log("[PROJECT LOADING] Proj Info and Prompt Info")
+    const projinfo = await LocalJson.create(this, 'projinfo.json', default_projinfo);
     const promptinfo = await LocalJson.create(this, 'promps.json');
 
     runInAction(() => {
@@ -257,40 +261,47 @@ export class Project extends LocalFolder {
       this.costTracker = new CostTracker(projinfo);
       this.promptinfo = promptinfo;
     });
+    console.log("[PROJECT LOADING] Proj Info and Prompt Info Loaded")
 
     // Load all project content
+    console.log("[PROJECT LOADING] Loading Content")
     await Promise.all([
       this.loadScenes(),
       this.loadArtbook(),
       this.loadScript(),
       this.loadDB(),
     ]);
+    console.log("[PROJECT LOADING] Loading Content Finished")
 
+    console.log("[PROJECT LOADING] Loading ScriptMaster")
     await LocalFolder.open(this, "Scripts", ScriptMaster);
-
+    console.log("[PROJECT LOADING] Loading ScriptMaster Finished")
   }
 
   async loadScenes() {
     if (!this.handle) return;
+    runInAction(() => { this.loading = true; });
 
     try {
       const scenesFolder = await this.handle.getDirectoryHandle("SCENES", { create: true });
       this.scenesLocalFolder = new LocalFolder(this, scenesFolder);
-      await this.scenesLocalFolder.load_subfolders(Scene);
+      const load_scenes_promise = this.scenesLocalFolder.load_subfolders(Scene);
 
-      // Load NodegraphsTree
-      this.nodeTreeLocalFolder = await LocalFolder.open(this, "NodeTree", LocalFolder);
-      this.nodeTreeLocalFolder.load_subfolders()
-      this.nodeTreeLocalFolder.load_files()
-
-      // Load VoiceoverFolder
       this.voiceoverLocalFolder = await LocalFolder.open(this, "Voiceover", LocalFolder);
-      this.voiceoverLocalFolder.load_subfolders()
-      this.voiceoverLocalFolder.load_files()
+      const load_voiceover_subfolders = this.voiceoverLocalFolder.load_subfolders();
+      const load_voiceover_files = this.voiceoverLocalFolder.load_files();
 
+      Promise.all([
+        load_scenes_promise,
+        load_voiceover_subfolders,
+        load_voiceover_files
+      ]).finally(() => {
+        runInAction(() => { this.loading = false; });
+      });
 
     } catch (err) {
       console.error("Error loading scenes:", err);
+      runInAction(() => { this.loading = false; });
     }
   }
 
@@ -298,19 +309,17 @@ export class Project extends LocalFolder {
     if (!this.handle) return;
 
     try {
+      console.log( "[PROJECT LOADING] Loading Artbook")    
       const refsFolder = await this.handle.getDirectoryHandle("REFS", { create: true });
       const artbook = new Artbook(refsFolder, this);
-      await artbook.load();
+      artbook.load();
+      console.log( "[PROJECT LOADING] Loading Artbook Finished")    
 
-      runInAction(() => {
-        this.artbook = artbook;
-      });
+      runInAction(() => { this.artbook = artbook; });
 
     } catch (err) {
       console.error("Error loading artbook:", err);
-      runInAction(() => {
-        this.artbook = null;
-      });
+      runInAction(() => { this.artbook = null; });
     }
   }
 
@@ -319,23 +328,17 @@ export class Project extends LocalFolder {
 
     try {
       // Get or create the script file
-      const scriptFileHandle = await this.handle.getFileHandle("script.txt", {
-        create: true,
-      });
+      const scriptFileHandle = await this.handle.getFileHandle("script.txt", { create: true, });
 
       // Create Script object
       const script = new Script(scriptFileHandle, this);
       await script.load();
 
-      runInAction(() => {
-        this.script = script;
-      });
+      runInAction(() => { this.script = script; });
 
     } catch (err) {
       console.error("Error loading script:", err);
-      runInAction(() => {
-        this.script = null;
-      });
+      runInAction(() => { this.script = null; });
     }
   }
 
@@ -354,7 +357,6 @@ export class Project extends LocalFolder {
   }
 
   setView(view: ProjectView, scene: Scene | null = null) {
-    //console.log("SET VIEW",scene,view)
     this.currentView = view;
     this.selectedScene = scene;
   }

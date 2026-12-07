@@ -41,8 +41,8 @@ const App: React.FC = observer(() => {
     }
     if (permission === 'granted') {
       console.log("[OPEN Project] permission granted, opening");
-      const newProject = new Project(handle, userSettingsDB.current);
-      await newProject!.loadFromFolder(handle);
+      const newProject = new Project(handle, userSettingsDB.current);     
+      await newProject!.loadFromFolder(handle);      
       setProject(newProject);
     }
   };
