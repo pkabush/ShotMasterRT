@@ -8,7 +8,7 @@ import { CroppedMediaImage } from "./CroppedMediaImage";
 import { EditableDropdown, EditableTextArea } from "./EditableTextArea";
 import Previs_GenerateAudioGoogle from "./PrevisGenerateAudioGoogle";
 import { extractImageTile } from "../ImageSplitUtils";
-import { EditableJsonToggleButton } from "../../../../../EditableJsonTextField";
+import { EditableJsonToggleButton } from "../../../../../MediaComponents/LocalJson/EditableJsonTextField";
 import InlineAudio, { type InlineAudioHandle } from "../../../../../MediaComponents/InlineAudio";
 import SimpleSelect from "../../../../../Atomic/SimpleSelect";
 import { usePrevisStore } from "./PrevisShotsJsonPreview";

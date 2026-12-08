@@ -1,9 +1,9 @@
 import { observer } from "mobx-react-lite";
 import type { Shot } from "../../../../classes/Shot";
 import SettingsButton from "../../../Atomic/SettingsButton";
-import { WorkflowTextField } from "../../../WorkflowOptionSelect";
+import { WorkflowTextField } from "../../../MediaComponents/LocalJson/WorkflowOptionSelect";
 import { Button } from "react-bootstrap";
-import EditableJsonTextField from "../../../EditableJsonTextField";
+import EditableJsonTextField from "../../../MediaComponents/LocalJson/EditableJsonTextField";
 import { AI } from "../../../../classes/AiProviders/AI_Generic";
 import { WorkflowTextModelSelect } from "../../../../classes/AiProviders/AI_Generic_Components";
 

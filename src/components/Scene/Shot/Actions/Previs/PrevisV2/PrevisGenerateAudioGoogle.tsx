@@ -4,7 +4,7 @@ import type { Shot } from "../../../../../../classes/Shot";
 import { LocalAudio } from "../../../../../../classes/fileSystem/LocalAudio";
 import SettingsButton from "../../../../../Atomic/SettingsButton";
 import LoadingSpinner from "../../../../../Atomic/LoadingSpinner";
-import { GoogleAI } from "../../../../../../classes/GoogleAI";
+import { GoogleAI } from "../../../../../../classes/AiProviders/Providers/GoogleAI";
 import { Previs_applyVoiceMap, Previs_parseDialogue } from "./Previs_AudioTextUtils";
 import { combineAudioFromBlobs } from "../../../../../../classes/Ffmpeg/FFmpegService";
 import { getPrevisShotByIndex, Previs_GetShotsJson } from "./Previs_Actions";

@@ -4,18 +4,18 @@ import { observer } from 'mobx-react-lite';
 import { Badge } from 'react-bootstrap';
 import { Shot } from '../../../classes/Shot';
 import SimpleSelect from '../../Atomic/SimpleSelect';
-import TabsContainer from '../../TabsContainer';
-import { Google_GenerateImageNode } from '../../GoogleNodes/Google_GenerateImageNode';
-import { MediaFolderGallery } from '../../MediaFolderGallery';
-import { Kling_GenerateVideo } from '../../Kling/Kling_GenerateVideo';
-import { Kling_MotionControl } from '../../Kling/Kling_MotionControl';
-import { BytePlus_GenerateVideo } from '../../BytePlus/BP_generateVideo';
-import TaskContainer from '../../TaskContainer';
-import { Kling_LipSync } from '../../Kling/Kling_LipSync';
+import TabsContainer from '../../Atomic/Containers/TabsContainer';
+import { Google_GenerateImageNode } from '../../AI_ProviderViews/GoogleNodes/Google_GenerateImageNode';
+import { MediaFolderGallery } from '../../MediaFolder/MediaFolderGallery';
+import { Kling_GenerateVideo } from '../../AI_ProviderViews/Kling/Kling_GenerateVideo';
+import { Kling_MotionControl } from '../../AI_ProviderViews/Kling/Kling_MotionControl';
+import { BytePlus_GenerateVideo } from '../../AI_ProviderViews/BytePlus/BP_generateVideo';
+import TaskContainer from '../../ContentViews/TaskView/TaskContainer';
+import { Kling_LipSync } from '../../AI_ProviderViews/Kling/Kling_LipSync';
 import PrevisV2 from './Actions/Previs/PrevisV2/PrevisV2_Component';
 import { ShotContextMenuWrapper } from './ShotContextMenu';
-import { Kling_GenerateVideoV4 } from '../../Kling/Kling_GenerateVideoV4';
-import { BP_GenAudio } from '../../BytePlus/BP_GenAudio';
+import { Kling_GenerateVideoV4 } from '../../AI_ProviderViews/Kling/Kling_GenerateVideoV4';
+import { BP_GenAudio } from '../../AI_ProviderViews/BytePlus/BP_GenAudio';
 
 interface Props {
   shot: Shot;

@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 import { Button } from 'react-bootstrap';
 import { observer } from 'mobx-react-lite';
 import { getFromWorker } from '../../../classes/CloudflareWorker/WorkerUtils';
-import { Project } from '../../../classes/Project';
-import { EditableJsonOptionSelect } from '../../EditableJsonTextField';
+import { Project } from '../../../classes/fileSystem/Project';
+import { EditableJsonOptionSelect } from '../../MediaComponents/LocalJson/EditableJsonTextField';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faRefresh } from '@fortawesome/free-solid-svg-icons';
 

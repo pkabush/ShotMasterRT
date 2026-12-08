@@ -1,14 +1,15 @@
 import { LocalFile } from "./LocalFile";
 import type { LocalImage } from "./LocalImage";
-import { LocalJson } from "../LocalJson";
-import type { MediaFolder } from "../MediaFolder";
+
 import { Shot } from "../Shot";
 import * as webFileStorage from '../webFileStorage';
 import { runInAction, makeObservable, observable, action, computed, override } from "mobx";
 import type { LocalFolder } from "./LocalFolder";
 import { Tags } from "../Tags";
-import { Project } from "../Project";
+import { Project } from "./Project";
 import { postToWorker } from "../CloudflareWorker/WorkerUtils";
+import { LocalJson } from "./LocalJson";
+import type { MediaFolder } from "./MediaFolder";
 
 // LocalMediaInterface.ts
 export class LocalMedia extends LocalFile {

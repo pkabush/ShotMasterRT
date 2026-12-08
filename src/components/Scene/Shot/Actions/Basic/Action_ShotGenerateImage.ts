@@ -1,6 +1,6 @@
 import { runInAction } from "mobx";
 import type { Shot } from "../../../../../classes/Shot";
-import { GoogleAI } from "../../../../../classes/GoogleAI";
+import { GoogleAI } from "../../../../../classes/AiProviders/Providers/GoogleAI";
 import type { LocalImage } from "../../../../../classes/fileSystem/LocalImage";
 import type { LocalFolder } from "../../../../../classes/fileSystem/LocalFolder";
 import { AI } from "../../../../../classes/AiProviders/AI_Generic";

@@ -1,10 +1,10 @@
 import { action, makeObservable, observable } from "mobx";
 import { LocalFolder } from "./fileSystem/LocalFolder";
-import { LocalJson } from "./LocalJson";
-import { Project } from "./Project";
+import { Project } from "./fileSystem/Project";
 
 import { Fountain } from "fountain-js";
 import { AI } from "./AiProviders/AI_Generic";
+import { LocalJson } from "./fileSystem/LocalJson";
 
 
 export class ScriptMaster extends LocalFolder {

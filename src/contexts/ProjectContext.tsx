@@ -1,6 +1,6 @@
 
 import { createContext, useContext } from "react";
-import { Project } from "../classes/Project";
+import { Project } from "../classes/fileSystem/Project";
 
 interface ProjectContextType {
   project: Project | null;

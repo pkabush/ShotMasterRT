@@ -7,8 +7,8 @@ import {
     type Node,
     type NodeProps,
 } from "@xyflow/react";
-import { FolderDropdownNode } from "../../FolderTags/FolderDropdown";
-import { Project } from "../../../classes/Project";
+import { FolderDropdownNode } from "../../ReferencesView/FolderDropdown";
+import { Project } from "../../../classes/fileSystem/Project";
 import MediaPreview from "../../MediaComponents/MediaPreview";
 import { LocalMedia } from "../../../classes/fileSystem/LocalMedia";
 import { LocalVideo } from "../../../classes/fileSystem/LocalVideo";
@@ -17,7 +17,7 @@ import { NamedInputHandle, NamedOutputHandle } from "../Atomic/NamedInput";
 import { useNodeGraphApi } from "../nodeGraphApi";
 import { LocalFolder } from "../../../classes/fileSystem/LocalFolder";
 import { LocalFile } from "../../../classes/fileSystem/LocalFile";
-import MediaItemCard, { MenuItemIcon } from "../../MediaFolderGallery";
+import MediaItemCard, { MenuItemIcon } from "../../MediaFolder/MediaFolderGallery";
 import { observer } from "mobx-react-lite";
 import DropArea from "../../Atomic/DropArea";
 
@@ -293,7 +293,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBrush, faClipboard, faFilm, faImage } from "@fortawesome/free-solid-svg-icons";
 import "../../../css/ContextMenu.css";
 import { Button } from "react-bootstrap";
-import FullPageOverlay from "../../Containers/FullPageOverlay";
+import FullPageOverlay from "../../Atomic/Containers/FullPageOverlay";
 import DrawingCanvas from "../../DrawingCanvas/DrawingCanvas";
 import { LocalImage } from "../../../classes/fileSystem/LocalImage";
 import { useLocalFile } from "../Context/LocalFileContext";

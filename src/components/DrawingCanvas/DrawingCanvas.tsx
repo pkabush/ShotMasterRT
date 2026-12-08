@@ -3,7 +3,7 @@ import { Stage, Layer, Line, Image as KonvaImage } from "react-konva";
 import Konva from "konva";
 import { LocalImage } from "../../classes/fileSystem/LocalImage";
 import { Button, ButtonGroup, Form } from "react-bootstrap";
-import type { MediaFolder } from "../../classes/MediaFolder";
+import type { MediaFolder } from "../../classes/fileSystem/MediaFolder";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRotateLeft, faFloppyDisk } from "@fortawesome/free-solid-svg-icons";
 

@@ -1,7 +1,7 @@
 
 import React from "react";
-import { Project } from "../../classes/Project";
-import { WorkflowOptionSelect } from "../../components/WorkflowOptionSelect";
+import { Project } from "../fileSystem/Project";
+import { WorkflowOptionSelect } from "../../components/MediaComponents/LocalJson/WorkflowOptionSelect";
 import { AllImageModels, AllTextModels } from "./AI_Generic";
 
 interface WorkflowModelSelectProps {

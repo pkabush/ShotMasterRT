@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { TasksJson } from "../classes/Task";
-import { Project } from "../classes/Project";
+import { Project } from "../classes/fileSystem/Project";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLink, faLinkSlash } from "@fortawesome/free-solid-svg-icons";
 import { Button } from "react-bootstrap";

@@ -3,7 +3,7 @@ import { makeAutoObservable, toJS, runInAction, makeObservable, observable, comp
 import { getCurrentTimestampUTC, Shot } from "./Shot";
 import { notificationManager } from "./NotificationManager";
 import type { LocalMedia } from "./fileSystem/LocalMedia";
-import type { LocalJson } from "./LocalJson";
+import type { LocalJson } from "./fileSystem/LocalJson";
 import { getFromWorker } from "./CloudflareWorker/WorkerUtils";
 //import { MediaKitAI } from "./AiProviders/Mediakit";
 

@@ -1,14 +1,14 @@
 // MediaFolder.ts
 import { computed, makeObservable, observable } from "mobx";
 import { LocalFolder } from "./fileSystem/LocalFolder";
-import { MediaFolder } from "./MediaFolder";
-import { LocalJson } from "./LocalJson";
 import { Tags } from "./Tags";
 import type { Scene } from "./Scene";
-import { Project } from "./Project";
-import { GoogleAI } from "./GoogleAI";
+import { Project } from "./fileSystem/Project";
+import { GoogleAI } from "./AiProviders/Providers/GoogleAI";
 import type { LocalImage } from "./fileSystem/LocalImage";
 import { AI } from "./AiProviders/AI_Generic";
+import { LocalJson } from "./fileSystem/LocalJson";
+import { MediaFolder } from "./fileSystem/MediaFolder";
 
 export class Storyboard extends MediaFolder {
     data: LocalJson | null = null;

@@ -2,7 +2,7 @@ import { memo, useCallback, useMemo } from "react";
 import { NodeResizeControl, useStore, type Node, type NodeProps } from "@xyflow/react";
 import { NamedInputHandle, NamedOutputHandle } from "../Atomic/NamedInput";
 import { useNodeGraphApi } from "../nodeGraphApi";
-import { Project } from "../../../classes/Project";
+import { Project } from "../../../classes/fileSystem/Project";
 import { NodeResizeIcon } from "./LocalImageNode";
 import type { NodeDefinition } from "../NodeDefinition/NodeDefinition";
 import { faClapperboard } from "@fortawesome/free-solid-svg-icons";

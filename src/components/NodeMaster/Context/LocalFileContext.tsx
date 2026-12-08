@@ -4,7 +4,7 @@ import {
     useMemo,
     type ReactNode,
 } from "react";
-import type { LocalJson } from "../../../classes/LocalJson";
+import type { LocalJson } from "../../../classes/fileSystem/LocalJson";
 import type { LocalFile } from "../../../classes/fileSystem/LocalFile";
 import { TasksJson } from "../../../classes/Task";
 

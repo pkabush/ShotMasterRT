@@ -5,7 +5,7 @@ import {
     type NodeProps,
 } from "@xyflow/react";
 import { NamedOutputHandle } from "../Atomic/NamedInput";
-import { Project } from "../../../classes/Project";
+import { Project } from "../../../classes/fileSystem/Project";
 import SimpleSelect from "../../Atomic/SimpleSelect";
 import { useNodeGraphApi } from "../nodeGraphApi";
 import { nodeResizeControlStyle, NodeResizeIcon } from "./LocalImageNode";

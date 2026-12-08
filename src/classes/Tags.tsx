@@ -1,6 +1,6 @@
 import { makeObservable, observable, action, computed, toJS } from "mobx";
-import type { LocalJson } from "./LocalJson";
-import { Project } from "./Project";
+import type { LocalJson } from "./fileSystem/LocalJson";
+import { Project } from "./fileSystem/Project";
 import { LocalImage } from "./fileSystem/LocalImage";
 import type { LocalItem } from "./fileSystem/LocalItem";
 

@@ -1,17 +1,17 @@
 import React from "react";
 import { observer } from "mobx-react-lite";
-import { Project } from "../../classes/Project";
-import { SettingsView } from "../SettingsView";
-import { ScriptView } from "../ScriptView";
-import { ArtbookView } from "../Artbook/ArtbookView";
-import TaskView from "../TaskView";
+import { Project } from "../../classes/fileSystem/Project";
+import { ScriptView } from "./ScriptView/ScriptView";
+import { ArtbookView } from "./ArtbookView/ArtbookView";
+import TaskView from "./TaskView/TaskView";
 import { Button } from "react-bootstrap";
 import { SceneView } from "../Scene/SceneView";
 import { Character } from "../../classes/Artbook/Character";
-import { ArtbookCharacterView } from "../Artbook/ArtboookCharacterView";
-import { PromptView } from "../PromptView";
-import { ScriptMasterView } from "../ScriptMaster/ScriptMasterView";
+import { ArtbookCharacterView } from "./ArtbookView/ArtboookCharacterView";
+import { PromptView } from "./PromptView/PromptView";
+import { ScriptMasterView } from "./ScriptMasterView/ScriptMasterView";
 import { StatsView } from "./StatsView/StatsView";
+import { SettingsView } from "./SettingsView/SettingsView";
 
 interface ContentViewProps {
   project: Project | null;

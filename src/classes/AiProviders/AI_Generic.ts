@@ -1,7 +1,7 @@
-import type { AIGenerateParms, AIProvider, AIResult, ImageResult } from "../AI_provider";
-import { ChatGPT } from "../ChatGPT";
-import { GoogleAI } from "../GoogleAI";
-import { SeedanceAI } from "./Byteplus";
+import type { AIGenerateParms, AIProvider, AIResult, ImageResult } from "./AI_provider";
+import { ChatGPT } from "./Providers/ChatGPT";
+import { GoogleAI } from "./Providers/GoogleAI";
+import { SeedanceAI } from "./Providers/Byteplus";
 
 import type { AIMessage } from "./AI_message_utils";
 

@@ -5,11 +5,11 @@ import { Accordion } from 'react-bootstrap';
 import * as ContextMenu from '@radix-ui/react-context-menu';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faClipboard, faTrashCan } from '@fortawesome/free-solid-svg-icons';
-import type { Project } from '../../../classes/Project';
+import type { Project } from '../../../classes/fileSystem/Project';
 import { ModularScript, ScriptMaster } from '../../../classes/ScriptMaster';
-import { CollapsibleAccordionCard } from '../../Atomic/CollapsibleContainer';
+import { CollapsibleAccordionCard } from '../../Atomic/Containers/CollapsibleContainer';
 import SimpleButton from '../../Atomic/SimpleButton';
-import { MenuItemIcon } from '../../MediaFolderGallery';
+import { MenuItemIcon } from '../../MediaFolder/MediaFolderGallery';
 
 
 

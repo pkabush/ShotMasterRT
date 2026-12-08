@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faClipboard, faFileImport, faTrashCan, faWheelchair } from '@fortawesome/free-solid-svg-icons';
 
 import type { Scene } from '../../classes/Scene';
-import { MenuItemIcon } from '../MediaFolderGallery';
+import { MenuItemIcon } from '../MediaFolder/MediaFolderGallery';
 import type { LocalFolder } from '../../classes/fileSystem/LocalFolder';
 
 export const importShotZip = async (folder: LocalFolder) => {

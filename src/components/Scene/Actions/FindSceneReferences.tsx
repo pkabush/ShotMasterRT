@@ -1,9 +1,9 @@
 import { observer } from "mobx-react-lite";
 import React from "react";
 import SettingsButton from "../../Atomic/SettingsButton";
-import { WorkflowTextField } from "../../WorkflowOptionSelect";
+import { WorkflowTextField } from "../../MediaComponents/LocalJson/WorkflowOptionSelect";
 import LoadingSpinner from "../../Atomic/LoadingSpinner";
-import EditableJsonTextField from "../../EditableJsonTextField";
+import EditableJsonTextField from "../../MediaComponents/LocalJson/EditableJsonTextField";
 import { Button } from "react-bootstrap";
 import type { Scene } from "../../../classes/Scene";
 import { runInAction } from "mobx";

@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBackwardStep, faCamera, faPause, faPlay, faRightFromBracket, faRightToBracket, faScissors, faVolume, faVolumeXmark } from "@fortawesome/free-solid-svg-icons";
 import { useEffect, useRef, useState } from "react";
 import { mb_trimLocalVideo } from "../../classes/Ffmpeg/mediabunnyService";
-import { MediaFolder } from "../../classes/MediaFolder";
+import { MediaFolder } from "../../classes/fileSystem/MediaFolder";
 import { LocalImage } from "../../classes/fileSystem/LocalImage";
 
 

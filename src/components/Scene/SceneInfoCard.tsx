@@ -1,14 +1,14 @@
 import React from "react";
 import { observer } from "mobx-react-lite"; // <--- important
 import { Scene } from "../../classes/Scene";
-import EditableJsonTextField from "../EditableJsonTextField";
-import { TagsFolderContainer } from "../FolderTags/FolderTagsContainer";
+import EditableJsonTextField from "../MediaComponents/LocalJson/EditableJsonTextField";
+import { TagsFolderContainer } from "../ReferencesView/FolderTagsContainer";
 import type { LocalFolder } from "../../classes/fileSystem/LocalFolder";
 //import { FindSceneReferencesButton } from "./Actions/FindSceneReferences";
 //import { SplitSceneIntoShotsButton } from "./Actions/SplitSceneIntoShots";
 //import { GenerateAllShotReferences } from "./Actions/GenerateAllShotReferences";
 //import { SceneGenerateItemReferencesComponent } from "./Actions/GenerateSceneItemReferences";
-import { MediaFolderGallery } from "../MediaFolderGallery";
+import { MediaFolderGallery } from "../MediaFolder/MediaFolderGallery";
 
 interface Props {
   scene: Scene;

@@ -1,6 +1,6 @@
 import type { IconDefinition } from "@fortawesome/free-solid-svg-icons";
 import * as ContextMenu from '@radix-ui/react-context-menu';
-import { MenuItemIcon } from "../../MediaFolderGallery";
+import { MenuItemIcon } from "../../MediaFolder/MediaFolderGallery";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 interface ContextButtonProps {

@@ -1,15 +1,16 @@
 // Scene.ts
-import { LocalJson } from './LocalJson';
 import { Shot } from './Shot';
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
-import { Project } from './Project';
+import { Project } from './fileSystem/Project';
 //import { GoogleAI } from './GoogleAI';
 import * as ResolveUtils from './ResolveUtils';
 import { LocalFolder } from './fileSystem/LocalFolder';
 import { Tags } from './Tags';
 import { Storyboard } from './Storyboard';
-import { MediaFolder } from './MediaFolder';
+
 import { action_shotGenerateImage } from '../components/Scene/Shot/Actions/Basic/Action_ShotGenerateImage';
+import { LocalJson } from './fileSystem/LocalJson';
+import { MediaFolder } from './fileSystem/MediaFolder';
 
 const default_sceneInfoJson = {
   tags: [],

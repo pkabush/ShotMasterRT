@@ -6,7 +6,7 @@ import { LocalAudioComponent } from "../../MediaComponents/MediaGalleryAudio";
 import { useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPause, faPlay } from "@fortawesome/free-solid-svg-icons";
-import TabsContainer from "../../TabsContainer";
+import TabsContainer from "../../Atomic/Containers/TabsContainer";
 import { VoiceOverCharactersTab } from "./Voiceover/VoiceOverCharactersTab";
 import { VoiceOverLinesTab } from "./Voiceover/VoiceOverLinesTab";
 

@@ -13,10 +13,10 @@ import { Previs_ShotPreviewItem } from "./Previs_TilePreview";
 
 // Autoplay Store
 import { create } from "zustand";
-import EditableJsonTextField, { EditableJsonToggleButton } from "../../../../../EditableJsonTextField";
+import EditableJsonTextField, { EditableJsonToggleButton } from "../../../../../MediaComponents/LocalJson/EditableJsonTextField";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrashCan } from "@fortawesome/free-solid-svg-icons";
-import ResizableContainer from "../../../../../ResizableContainer";
+import ResizableContainer from "../../../../../Atomic/Containers/ResizableContainer";
 import { PrevisFrameContextMenuWrapper } from "./PrevisFrameContext";
 
 interface PrevisStore {

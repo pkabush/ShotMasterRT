@@ -5,7 +5,7 @@ import { WF_ShotGenerateMissingReferences } from "../Shot/Actions/ShotGenerateMi
 import LoadingSpinner from "../../Atomic/LoadingSpinner";
 import SettingsButton from "../../Atomic/SettingsButton";
 import { WF_ShotGenerateShotlist } from "../Shot/Actions/ShotGenerateShotList";
-import { EditableJsonToggleField } from "../../EditableJsonTextField";
+import { EditableJsonToggleField } from "../../MediaComponents/LocalJson/EditableJsonTextField";
 
 
 interface Props {

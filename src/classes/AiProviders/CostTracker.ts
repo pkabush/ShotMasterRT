@@ -1,5 +1,5 @@
 import { action, makeObservable, observable, toJS } from "mobx";
-import type { LocalJson } from "../LocalJson";
+import type { LocalJson } from "../fileSystem/LocalJson";
 
 export type Provider = "Google" | "GPT" | "Seedance" | "Kling";
 

@@ -1,10 +1,10 @@
 import { observer } from "mobx-react-lite";
 import type { Shot } from "../../../../classes/Shot";
 import SettingsButton from "../../../Atomic/SettingsButton";
-import { WorkflowTextField } from "../../../WorkflowOptionSelect";
+import { WorkflowTextField } from "../../../MediaComponents/LocalJson/WorkflowOptionSelect";
 import LoadingSpinner from "../../../Atomic/LoadingSpinner";
-import EditableJsonTextField from "../../../EditableJsonTextField";
-import { SeedanceAI } from "../../../../classes/AiProviders/Byteplus";
+import EditableJsonTextField from "../../../MediaComponents/LocalJson/EditableJsonTextField";
+import { SeedanceAI } from "../../../../classes/AiProviders/Providers/Byteplus";
 import { AI } from "../../../../classes/AiProviders/AI_Generic";
 import { WorkflowTextModelSelect } from "../../../../classes/AiProviders/AI_Generic_Components";
 

@@ -1,14 +1,14 @@
 import { observer } from "mobx-react-lite";
 import type { Shot } from "../../../../../../classes/Shot";
-import EditableJsonTextField from "../../../../../EditableJsonTextField";
+import EditableJsonTextField from "../../../../../MediaComponents/LocalJson/EditableJsonTextField";
 import { WF_Previs_GenerateScript } from "../PrevisGenerateScript";
 import { WF_Previs_GenerateShotsJSON } from "./PrevisGenerateShotlistJson";
 import { WF_Previs_GenerateStoryboard } from "../PrevisGenerateStoryboard";
-import { MediaFolderGallery } from "../../../../../MediaFolderGallery";
+import { MediaFolderGallery } from "../../../../../MediaFolder/MediaFolderGallery";
 import { Previs_ShotJsonPreview } from "./PrevisShotsJsonPreview";
 import { Previs_SceneSpeakersMap } from "./Previs_SceneSpeakersMap";
-import { TagsFolderContainer } from "../../../../../FolderTags/FolderTagsContainer";
-import { Project } from "../../../../../../classes/Project";
+import { TagsFolderContainer } from "../../../../../ReferencesView/FolderTagsContainer";
+import { Project } from "../../../../../../classes/fileSystem/Project";
 import type { LocalFolder } from "../../../../../../classes/fileSystem/LocalFolder";
 
 interface Props {

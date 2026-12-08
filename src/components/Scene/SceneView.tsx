@@ -2,14 +2,14 @@ import { observer } from "mobx-react-lite";
 import type { Scene } from "../../classes/Scene";
 import { Badge, Button, Stack } from "react-bootstrap";
 import SimpleButton from "../Atomic/SimpleButton";
-import TabsContainer from "../TabsContainer";
+import TabsContainer from "../Atomic/Containers/TabsContainer";
 import SceneInfoCard from "./SceneInfoCard";
 import ShotsInfoStrip from "./Shot/ShotsInfoStrip";
 
 import { SceneNodeBuilderWithProvider } from "../NodeMaster/ShotNodeBuilder";
 import { useState } from "react";
-import ResizableContainer from "../ResizableContainer";
-import ShotStripPreview from "../ShotStripPreview";
+import ResizableContainer from "../Atomic/Containers/ResizableContainer";
+import ShotStripPreview from "./ShotStripPreview";
 import { SceneTimelineView } from "./TimelineView";
 import { SceneContextMenuWrapper } from "./SceneContextMenu";
 

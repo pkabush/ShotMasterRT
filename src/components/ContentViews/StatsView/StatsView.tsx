@@ -1,5 +1,5 @@
 import React from "react";
-import TabsContainer from "../../TabsContainer";
+import TabsContainer from "../../Atomic/Containers/TabsContainer";
 import { UsageStatsTable } from "./Helpers/UsageStatsTable/UsageStatsTable";
 import { ProjectStatsComponent } from "./Helpers/ProjectStats/ProjectStatsComponent";
 import { Button } from "react-bootstrap";

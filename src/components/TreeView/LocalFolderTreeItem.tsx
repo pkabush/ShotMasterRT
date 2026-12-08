@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { LocalFolder } from '../../classes/fileSystem/LocalFolder';
 import * as ContextMenu from '@radix-ui/react-context-menu';
-import { MenuItemIcon } from '../MediaFolderGallery';
+import { MenuItemIcon } from '../MediaFolder/MediaFolderGallery';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
     faChevronRight,

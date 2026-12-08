@@ -1,18 +1,18 @@
 import { observer } from "mobx-react-lite";
 import type { Shot } from "../../../../classes/Shot";
-import { CollapsibleContainerAccordion } from "../../../Atomic/CollapsibleContainer";
+import { CollapsibleContainerAccordion } from "../../../Atomic/Containers/CollapsibleContainer";
 import { Button } from "react-bootstrap";
 import { LocalVideo, type LocalVideoPreview } from "../../../../classes/fileSystem/LocalVideo";
 import { blobToBase64 } from "../../../MediaComponents/MiniVideoEditor";
-import type { MediaFolder } from "../../../../classes/MediaFolder";
+import type { MediaFolder } from "../../../../classes/fileSystem/MediaFolder";
 import { LocalImage } from "../../../../classes/fileSystem/LocalImage";
 import { useEffect, useRef, useState } from "react";
 import type { LocalFolder } from "../../../../classes/fileSystem/LocalFolder";
-import { GoogleAI } from "../../../../classes/GoogleAI";
+import { GoogleAI } from "../../../../classes/AiProviders/Providers/GoogleAI";
 import SettingsButton from "../../../Atomic/SettingsButton";
-import { WorkflowTextField } from "../../../WorkflowOptionSelect";
+import { WorkflowTextField } from "../../../MediaComponents/LocalJson/WorkflowOptionSelect";
 import LoadingSpinner from "../../../Atomic/LoadingSpinner";
-import { Project } from "../../../../classes/Project";
+import { Project } from "../../../../classes/fileSystem/Project";
 import { AI } from "../../../../classes/AiProviders/AI_Generic";
 import { WorkflowImageModelSelect } from "../../../../classes/AiProviders/AI_Generic_Components";
 

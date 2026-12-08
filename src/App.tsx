@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { observer } from 'mobx-react-lite';
-import { MenuBar } from './components/MenuBar';
-import FolderList from './components/FolderList';
-import { Project } from './classes/Project';
+import { MenuBar } from './components/MenuBar/MenuBar';
+import FolderList from './components/TreeView/FolderList';
+import { Project } from './classes/fileSystem/Project';
 import { ContentView } from "./components/ContentViews/ContentView";
 import { NotificationContainer } from './components/NotificationContainer';
 import { UserSettingsDB } from './classes/UserSettingsDB';

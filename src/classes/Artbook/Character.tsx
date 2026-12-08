@@ -1,13 +1,13 @@
 import { action, computed, makeObservable, observable, runInAction, } from "mobx";
 import type { LocalFolder } from "../fileSystem/LocalFolder";
 import { LocalImage } from "../fileSystem/LocalImage";
-import { LocalJson } from "../LocalJson";
-import { MediaFolder } from "../MediaFolder";
-import { Project } from "../Project";
-import { GoogleAI } from "../GoogleAI";
+import { Project } from "../fileSystem/Project";
+import { GoogleAI } from "../AiProviders/Providers/GoogleAI";
 import { Tags } from "../Tags";
-import type { Artbook } from "../Artbook";
 import { AI } from "../AiProviders/AI_Generic";
+import { MediaFolder } from "../fileSystem/MediaFolder";
+import { LocalJson } from "../fileSystem/LocalJson";
+import type { Artbook } from "./Artbook";
 
 
 

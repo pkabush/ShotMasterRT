@@ -1,6 +1,6 @@
 import { useDebugStore } from "../../contexts/DebugStore";
 import { useUserStore, WORKER_URL } from "../../contexts/GoogleUserContext";
-import { Project } from "../Project";
+import { Project } from "../fileSystem/Project";
 
 
 

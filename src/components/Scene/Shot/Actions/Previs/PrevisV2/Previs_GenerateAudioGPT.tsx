@@ -1,12 +1,12 @@
 import React from "react";
 import { Button } from "react-bootstrap";
 import type { Shot } from "../../../../../../classes/Shot";
-import { ChatGPT } from "../../../../../../classes/ChatGPT";
+import { ChatGPT } from "../../../../../../classes/AiProviders/Providers/ChatGPT";
 import { LocalAudio } from "../../../../../../classes/fileSystem/LocalAudio";
 import SettingsButton from "../../../../../Atomic/SettingsButton";
 import LoadingSpinner from "../../../../../Atomic/LoadingSpinner";
 import SimpleSelect from "../../../../../Atomic/SimpleSelect";
-import { WorkflowOptionSelect } from "../../../../../WorkflowOptionSelect";
+import { WorkflowOptionSelect } from "../../../../../MediaComponents/LocalJson/WorkflowOptionSelect";
 import { getPrevisShotByIndex, updatePrevisShot } from "./Previs_Actions";
 
 const wf_name = "shot_previs_generate_audio";

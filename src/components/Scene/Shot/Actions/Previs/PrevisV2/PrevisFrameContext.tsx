@@ -12,7 +12,7 @@ import {
     faTrashCan,
 } from '@fortawesome/free-solid-svg-icons';
 import type { Shot } from '../../../../../../classes/Shot';
-import { MenuItemIcon } from '../../../../../MediaFolderGallery';
+import { MenuItemIcon } from '../../../../../MediaFolder/MediaFolderGallery';
 import { Action_PrevisJsonAddShot, Action_PrevisJsonRemoveShotIndex, getPrevisShotByIndex, getPrevisShotTileImageByIndex, updatePrevisShot, updatePrevisShotData } from './Previs_Actions';
 
 interface PrevisFrameContextMenuProps {

@@ -1,5 +1,5 @@
 import { postToWorker } from "./CloudflareWorker/WorkerUtils";
-import { Project } from "./Project";
+import { Project } from "./fileSystem/Project";
 
 
 export async function uploadVideoTemp(file: File): Promise<string> {

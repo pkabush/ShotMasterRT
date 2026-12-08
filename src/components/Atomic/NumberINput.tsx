@@ -1,7 +1,7 @@
 
 import React from "react";
 import { observer } from "mobx-react-lite";
-import type { LocalJson } from "../../classes/LocalJson";
+import type { LocalJson } from "../../classes/fileSystem/LocalJson";
 
 
 type SimpleNumberInputProps = {

@@ -2,8 +2,8 @@
 import React from 'react';
 import { Scene } from '../../../classes/Scene';
 import { observer } from 'mobx-react-lite';
-import ShotStripPreview from '../../ShotStripPreview';
-import ResizableContainer from '../../ResizableContainer';
+import ShotStripPreview from '../ShotStripPreview';
+import ResizableContainer from '../../Atomic/Containers/ResizableContainer';
 import ShotInfoCard from './ShotInfoCard'; // Import the new ShotInfoCard
 import SimpleButton from '../../Atomic/SimpleButton';
 import LoadingButton from '../../Atomic/LoadingButton';

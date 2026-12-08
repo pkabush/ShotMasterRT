@@ -9,7 +9,7 @@ import {
     faPlay,
 } from "@fortawesome/free-solid-svg-icons";
 
-import { MenuItemIcon } from "../../../MediaFolderGallery";
+import { MenuItemIcon } from "../../../MediaFolder/MediaFolderGallery";
 import type { LocalAudio } from "../../../../classes/fileSystem/LocalAudio";
 import type { CharacterDescription } from "./VoiceOverCharactersTab";
 

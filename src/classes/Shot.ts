@@ -1,19 +1,19 @@
 // Shot.ts
 import { Scene } from './Scene';
-import { LocalJson } from './LocalJson';
 import { LocalImage } from './fileSystem/LocalImage';
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
-import { GoogleAI } from './GoogleAI';
-import { KlingAI, type LipSyncFaceChoose } from './KlingAI';
+import { GoogleAI } from './AiProviders/Providers/GoogleAI';
+import { KlingAI, type LipSyncFaceChoose } from './AiProviders/Providers/KlingAI';
 import { TasksJson } from './Task';
-import { ai_providers } from './AI_provider';
+import { ai_providers } from './AiProviders/AI_provider';
 import { LocalVideo } from './fileSystem/LocalVideo';
-import { MediaFolder } from './MediaFolder';
 import type { LocalAudio } from './fileSystem/LocalAudio';
 import { LocalFolder } from './fileSystem/LocalFolder';
 import type { LocalMedia } from './fileSystem/LocalMedia';
 import { Tags } from './Tags';
 import type { AIImageInput } from './AiProviders/AI_message_utils';
+import { LocalJson } from './fileSystem/LocalJson';
+import { MediaFolder } from './fileSystem/MediaFolder';
 
 
 

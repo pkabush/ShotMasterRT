@@ -1,13 +1,13 @@
 import { observer } from "mobx-react-lite";
 import type { Scene } from "../../../classes/Scene";
 import SettingsButton from "../../Atomic/SettingsButton";
-import { WorkflowTextField } from "../../WorkflowOptionSelect";
+import { WorkflowTextField } from "../../MediaComponents/LocalJson/WorkflowOptionSelect";
 import LoadingSpinner from "../../Atomic/LoadingSpinner";
 import { Button, ListGroup } from "react-bootstrap";
-import EditableJsonTextField from "../../EditableJsonTextField";
+import EditableJsonTextField from "../../MediaComponents/LocalJson/EditableJsonTextField";
 import { parseMissingRefsJson } from "../Shot/Actions/ShotGenerateMissingReferences";
 import { LocalImage } from "../../../classes/fileSystem/LocalImage";
-import { GoogleAI } from "../../../classes/GoogleAI";
+import { GoogleAI } from "../../../classes/AiProviders/Providers/GoogleAI";
 import type { LocalFolder } from "../../../classes/fileSystem/LocalFolder";
 import { AI } from "../../../classes/AiProviders/AI_Generic";
 import { WorkflowImageModelSelect, WorkflowTextModelSelect } from "../../../classes/AiProviders/AI_Generic_Components";

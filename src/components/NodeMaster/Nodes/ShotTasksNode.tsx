@@ -2,12 +2,12 @@ import { memo, useState } from "react";
 import { useNodes, type Node, type NodeProps } from "@xyflow/react";
 
 import LoadingSpinner from "../../Atomic/LoadingSpinner";
-import { Project } from "../../../classes/Project";
+import { Project } from "../../../classes/fileSystem/Project";
 
 import { NamedInputHandle } from "../Atomic/NamedInput";
 import { useNodeGraphApi } from "../nodeGraphApi";
 import { Shot } from "../../../classes/Shot";
-import TaskContainer from "../../TaskContainer";
+import TaskContainer from "../../ContentViews/TaskView/TaskContainer";
 import { useLocalFile } from "../Context/LocalFileContext";
 import type { NodeDefinition } from "../NodeDefinition/NodeDefinition";
 import { faListOl } from "@fortawesome/free-solid-svg-icons";

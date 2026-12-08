@@ -8,7 +8,7 @@ import {
   faTrashCan,
 } from '@fortawesome/free-solid-svg-icons';
 
-import { MenuItemIcon } from '../../MediaFolderGallery';
+import { MenuItemIcon } from '../../MediaFolder/MediaFolderGallery';
 import type { Shot } from '../../../classes/Shot';
 
 interface ShotContextMenuProps {

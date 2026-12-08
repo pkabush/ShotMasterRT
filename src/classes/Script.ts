@@ -1,5 +1,5 @@
 import { makeAutoObservable } from "mobx";
-import type { Project } from "./Project";
+import type { Project } from "./fileSystem/Project";
 
 export class Script {
   fileHandle: FileSystemFileHandle;

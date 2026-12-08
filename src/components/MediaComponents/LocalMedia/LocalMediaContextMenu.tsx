@@ -3,8 +3,8 @@ import { observer } from "mobx-react-lite";
 import type { LocalFolder } from "../../../classes/fileSystem/LocalFolder";
 import { Shot } from "../../../classes/Shot";
 import * as ContextMenu from "@radix-ui/react-context-menu";
-import { MediaFolder } from "../../../classes/MediaFolder";
-import { MenuItemIcon } from "../../MediaFolderGallery";
+import { MediaFolder } from "../../../classes/fileSystem/MediaFolder";
+import { MenuItemIcon } from "../../MediaFolder/MediaFolderGallery";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
     faChevronRight,

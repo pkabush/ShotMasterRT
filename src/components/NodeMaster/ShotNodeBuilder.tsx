@@ -15,7 +15,7 @@ import {
 import "@xyflow/react/dist/style.css";
 import "../../css/Nodegraph.css";
 import { Button, ButtonGroup, Dropdown, DropdownButton, Stack } from "react-bootstrap";
-import type { LocalJson } from "../../classes/LocalJson";
+import type { LocalJson } from "../../classes/fileSystem/LocalJson";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GoogleNodeDefinition } from "./Nodes/GoogleTextModelNode";

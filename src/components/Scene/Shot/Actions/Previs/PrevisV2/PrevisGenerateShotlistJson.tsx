@@ -1,6 +1,6 @@
 import { observer } from "mobx-react-lite";
 import type { Shot } from "../../../../../../classes/Shot";
-import EditableJsonTextField from "../../../../../EditableJsonTextField";
+import EditableJsonTextField from "../../../../../MediaComponents/LocalJson/EditableJsonTextField";
 import SettingsButton from "../../../../../Atomic/SettingsButton";
 import LoadingSpinner from "../../../../../Atomic/LoadingSpinner";
 import { AI } from "../../../../../../classes/AiProviders/AI_Generic";

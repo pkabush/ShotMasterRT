@@ -2,9 +2,9 @@ import { observer } from "mobx-react-lite";
 import type { Scene } from "../../../../../../classes/Scene";
 import { Previs_getAllDialogueSpeakers } from "./Previs_AudioTextUtils";
 import SimpleSelect from "../../../../../Atomic/SimpleSelect";
-import { GoogleAI } from "../../../../../../classes/GoogleAI";
+import { GoogleAI } from "../../../../../../classes/AiProviders/Providers/GoogleAI";
 import { useRef } from "react";
-import { EditableJsonToggleButton } from "../../../../../EditableJsonTextField";
+import { EditableJsonToggleButton } from "../../../../../MediaComponents/LocalJson/EditableJsonTextField";
 
 interface Props {
     scene: Scene;

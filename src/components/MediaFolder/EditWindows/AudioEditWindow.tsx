@@ -1,13 +1,13 @@
 import { observer } from "mobx-react-lite";
 import type { LocalAudioProps } from "../../PropsGeneric";
 import { LocalAudioComponent } from "../../MediaComponents/MediaGalleryAudio";
-import { RenameFile } from "../../ImageEditWindow";
+import { RenameFile } from "./ImageEditWindow";
 import SettingsButton from "../../Atomic/SettingsButton";
 import { Button } from "react-bootstrap";
-import EditableJsonTextField from "../../EditableJsonTextField";
-import { SeedanceAI } from "../../../classes/AiProviders/Byteplus";
+import EditableJsonTextField from "../../MediaComponents/LocalJson/EditableJsonTextField";
+import { SeedanceAI } from "../../../classes/AiProviders/Providers/Byteplus";
 import type { LocalAudio } from "../../../classes/fileSystem/LocalAudio";
-import { Project } from "../../../classes/Project";
+import { Project } from "../../../classes/fileSystem/Project";
 
 
 

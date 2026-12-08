@@ -3,7 +3,7 @@ import type { Shot } from "../../../../../classes/Shot";
 import { observer } from "mobx-react-lite";
 import SettingsButton from "../../../../Atomic/SettingsButton";
 import LoadingSpinner from "../../../../Atomic/LoadingSpinner";
-import EditableJsonTextField, { EditableJsonToggleButton } from "../../../../EditableJsonTextField";
+import EditableJsonTextField, { EditableJsonToggleButton } from "../../../../MediaComponents/LocalJson/EditableJsonTextField";
 import { AI } from "../../../../../classes/AiProviders/AI_Generic";
 import { WorkflowTextModelSelect } from "../../../../../classes/AiProviders/AI_Generic_Components";
 

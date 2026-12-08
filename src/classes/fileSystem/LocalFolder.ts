@@ -1,5 +1,4 @@
 import { computed, makeObservable } from "mobx";
-import { LocalJson } from "../LocalJson";
 import { LocalAudio } from "./LocalAudio";
 import { LocalFile } from "./LocalFile";
 import { LocalImage } from "./LocalImage";
@@ -8,6 +7,7 @@ import { LocalMedia } from "./LocalMedia";
 import { LocalVideo } from "./LocalVideo";
 import { WORKER_URL } from "../../contexts/GoogleUserContext";
 import { unzipSync, zipSync } from "fflate";
+import { LocalJson } from "./LocalJson";
 
 export class LocalFolder extends LocalItem {
     handle: FileSystemDirectoryHandle;

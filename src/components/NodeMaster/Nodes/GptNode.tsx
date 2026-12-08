@@ -2,12 +2,12 @@ import { memo, useState } from "react";
 import { type Node, type NodeProps } from "@xyflow/react";
 import { Button, Stack } from "react-bootstrap";
 import SimpleSelect from "../../Atomic/SimpleSelect";
-import { GoogleAI } from "../../../classes/GoogleAI";
+import { GoogleAI } from "../../../classes/AiProviders/Providers/GoogleAI";
 import LoadingSpinner from "../../Atomic/LoadingSpinner";
 import { NamedInputHandle, NamedOutputHandle } from "../Atomic/NamedInput";
 import { useLocalFile } from "../Context/LocalFileContext";
 import { useNodeGraphApi } from "../nodeGraphApi";
-import { ChatGPT } from "../../../classes/ChatGPT";
+import { ChatGPT } from "../../../classes/AiProviders/Providers/ChatGPT";
 import type { NodeDefinition } from "../NodeDefinition/NodeDefinition";
 import { faG } from "@fortawesome/free-solid-svg-icons";
 
