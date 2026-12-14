@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, forwardRef } from "react";
 import { observer } from "mobx-react-lite";
 import { LocalVideo } from "../../classes/fileSystem/LocalVideo";
 
@@ -7,87 +7,98 @@ interface Props extends React.VideoHTMLAttributes<HTMLVideoElement> {
   playOnHover?: boolean;
 }
 
-const MediaVideo: React.FC<Props> = observer(({ localVideo, playOnHover = true, draggable = true, ...props }) => {
-  const [loaded, setLoaded] = useState(!!localVideo.urlObject);
-  const videoRef = useRef<HTMLVideoElement>(null);
+const MediaVideo = observer(
+  forwardRef<HTMLVideoElement, Props>(
+    ({ localVideo, playOnHover = true, draggable = true, ...props }, forwardedRef) => {
+      const [loaded, setLoaded] = useState(!!localVideo.urlObject);
+      const internalVideoRef = useRef<HTMLVideoElement>(null);
 
-  // WAIT FOR LOADED
-  useEffect(() => {
-    let isMounted = true;
+      // Expose video element
+      const setVideoRef = (element: HTMLVideoElement | null) => {
+        internalVideoRef.current = element;
 
-    const load = async () => {
-      if (!localVideo.urlObject) {
-        await localVideo.getUrlObject();
-        if (isMounted) setLoaded(true); // force re-render when URL is ready
-      } else {
-        setLoaded(true);
-      }
-    };
+        if (typeof forwardedRef === "function") {
+          forwardedRef(element);
+        } else if (forwardedRef) {
+          forwardedRef.current = element;
+        }
+      };
 
-    load();
+      useEffect(() => {
+        let isMounted = true;
 
-    return () => { isMounted = false; };
-  }, [localVideo]);
+        const load = async () => {
+          if (!localVideo.urlObject) {
+            await localVideo.getUrlObject();
+            if (isMounted) setLoaded(true);
+          } else {
+            setLoaded(true);
+          }
+        };
 
-  // AUTOPLAY
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !loaded) return;
+        load();
 
-    if (props.autoPlay) {
-      video.play().catch(() => {
-        // Ignore autoplay failures (browser policy)
-      });
-    } else {
-      video.pause();
-      video.currentTime = 0;
-    }
-  }, [props.autoPlay, loaded]);
+        return () => { isMounted = false; };
+      }, [localVideo]);
 
-  // PLAY ON HOVER 
-  const handleMouseEnter = () => {
-    const video = videoRef.current;
-    if (!video || props.autoPlay || !playOnHover) return;
-    video.play().catch(() => { });
-  };
+      useEffect(() => {
+        const video = internalVideoRef.current;
+        if (!video || !loaded) return;
 
-  const handleMouseLeave = () => {
-    const video = videoRef.current;
-    if (!video || props.autoPlay || !playOnHover) return;
-    video.pause();
-    video.currentTime = 0;
-  };
+        if (props.autoPlay) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+          video.currentTime = 0;
+        }
+      }, [props.autoPlay, loaded]);
 
-  if (!loaded) {
-    return <div>Loading...</div>;
-  }
+      const handleMouseEnter = () => {
+        const video = internalVideoRef.current;
+        if (!video || props.autoPlay || !playOnHover) return;
+        video.play().catch(() => {});
+      };
 
-  return (<video src={localVideo.urlObject!} {...props}
-    ref={videoRef}
-    draggable={draggable}
-    onDragStart={(e) => {
-      e.dataTransfer.setData("LocalFilePath", localVideo.path);
-    }}
-    onMouseEnter={(e) => {
-      props.onMouseEnter?.(e);
-      handleMouseEnter();
-    }}
-    onMouseLeave={(e) => {
-      props.onMouseLeave?.(e);
-      handleMouseLeave();
-    }}
+      const handleMouseLeave = () => {
+        const video = internalVideoRef.current;
+        if (!video || props.autoPlay || !playOnHover) return;
+        video.pause();
+        video.currentTime = 0;
+      };
 
-    title={`
+      if (!loaded) return <div>Loading...</div>;
+
+      return (
+        <video
+          src={localVideo.urlObject!}
+          {...props}
+          ref={setVideoRef}
+          draggable={draggable}
+          onDragStart={(e) => {
+            e.dataTransfer.setData("LocalFilePath", localVideo.path);
+          }}
+          onMouseEnter={(e) => {
+            props.onMouseEnter?.(e);
+            handleMouseEnter();
+          }}
+          onMouseLeave={(e) => {
+            props.onMouseLeave?.(e);
+            handleMouseLeave();
+          }}
+          title={`
 VIDEO
 ${localVideo.name}
 
 Resolution: ${localVideo._width} x ${localVideo._height}
 Duration: ${localVideo.duration.toFixed(2)}s
 Size: ${localVideo.formattedSize}
-Modified: ${localVideo.formattedLastModified} 
-${localVideo.lastModifiedDays} days ago          
-      `}
-  />);
-});
+Modified: ${localVideo.formattedLastModified}
+${localVideo.lastModifiedDays} days ago
+          `}
+        />
+      );
+    }
+  )
+);
 
 export default MediaVideo;

@@ -1,6 +1,7 @@
 import { action, makeObservable, observable, runInAction } from "mobx";
 import type { LocalFolder } from "./LocalFolder";
 import { LocalItem } from "./LocalItem";
+import { postToWorker } from "../CloudflareWorker/WorkerUtils";
 
 
 
@@ -121,5 +122,62 @@ export class LocalFile extends LocalItem {
   }
 
 
+
 }
 
+
+
+
+export async function uploadFileToR2(file: File) {
+  // Ask Worker for a presigned R2 upload URL
+  const response = await postToWorker(
+    {
+      filename: file.name,
+      contentType: file.type || undefined,
+      size: file.size,
+    },
+    "files/uploadR2"
+  );
+
+  const {
+    uploadUrl,
+    url,
+  } = response;
+
+  if (!uploadUrl || !url) {
+    throw new Error("Worker did not return R2 upload URL");
+  }
+
+  // Upload directly to R2
+  const uploadResponse = await fetch(uploadUrl, {
+    method: "PUT",
+    headers: file.type
+      ? {
+        "Content-Type": file.type,
+      }
+      : undefined,
+    body: file,
+  });
+
+  if (!uploadResponse.ok) {
+    throw new Error(
+      `R2 upload failed: ${uploadResponse.status} ${await uploadResponse.text()}`
+    );
+  }
+
+  return url;
+}
+
+export async function uploadTextToR2(
+  text: string,
+  filename: string,
+  contentType = "text/plain; charset=utf-8"
+): Promise<string> {
+  const file = new File(
+    [text],
+    filename,
+    { type: contentType }
+  );
+
+  return uploadFileToR2(file);
+}

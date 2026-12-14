@@ -8,11 +8,13 @@ let currentlyPlayingAudio: HTMLAudioElement | null = null;
 interface AudioTextPreviewProps {
     localAudio: LocalAudio;
     label?: string;
+    onPlay?: () => void;
 }
 
 const AudioTextPreview: React.FC<AudioTextPreviewProps> = ({
     localAudio,
     label,
+    onPlay,
 }) => {
     const audioRef = useRef<HTMLAudioElement>(null);
     const [playing, setPlaying] = useState(false);
@@ -58,6 +60,8 @@ const AudioTextPreview: React.FC<AudioTextPreviewProps> = ({
 
             audio.currentTime = 0;
             setProgress(0);
+
+            onPlay?.(); // Notify parent when audio starts
 
             void audio.play();
         } else {

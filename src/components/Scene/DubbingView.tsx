@@ -1,120 +1,177 @@
+
+import { useState } from "react";
 import { observer } from "mobx-react-lite";
-import type { SceneProps } from "../PropsGeneric";
-import { LocalText } from "../../classes/fileSystem/LocalText";
-import { LocalVideo } from "../../classes/fileSystem/LocalVideo";
-import MediaVideo from "../MediaComponents/MediaVideo";
-import { EditableJsonOptionSelect } from "../MediaComponents/LocalJson/EditableJsonTextField";
-import { LocalAudio } from "../../classes/fileSystem/LocalAudio";
-import { SeedanceAI } from "../../classes/AiProviders/Providers/Byteplus";
 import { Button } from "react-bootstrap";
-import AudioTextPreview from "../ContentViews/ScriptView/Voiceover/AudioTextPreview";
+import type { SceneProps } from "../PropsGeneric";
+import { EditableJsonOptionSelect } from "../MediaComponents/LocalJson/EditableJsonTextField";
+import ShotDubbingPreview, {
+    dubVideo,
+    translateSub,
+} from "./DubbingView/ShotDubbingPreview";
+import LoadingSpinner from "../Atomic/LoadingSpinner";
+import SettingsButton from "../Atomic/SettingsButton";
 
+export const dub_language_names: Record<string, string> = {
+    "zh": "Chinese",
+    "en": "English",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "de": "German",
+    "fr": "French",
+    "pt-BR": "Portuguese (Brazil)",
+    "th": "Thai",
+    "id": "Indonesian",
+    "vi": "Vietnamese",
+    "ms": "Malay",
+    "fil": "Filipino",
+    "it": "Italian",
+    "ru": "Russian",
+    "nl": "Dutch",
+    "pl": "Polish",
+    "tr": "Turkish",
+    "sv": "Swedish",
+    "es-ES": "Spanish (Spain)",
+    "es-MX": "Spanish (Mexico)",
+    "ar": "Arabic",
+    "pt-PT": "Portuguese (Portugal)",
+    "fi": "Finnish",
+    "da": "Danish",
+    "no": "Norwegian",
+    "cs": "Czech",
+    "hu": "Hungarian",
+    "el": "Greek",
+    "ro": "Romanian",
+    "hi": "Hindi",
+};
 
+const language_codes = Object.keys(dub_language_names);
 
+const SceneDubView: React.FC<SceneProps> = observer(({ scene }) => {
+    const [translatingAll, setTranslatingAll] = useState(false);
+    const [dubbingAll, setDubbingAll] = useState(false);
 
+    const MAX_CONCURRENT_TRANSLATE = 5;
+    const MAX_CONCURRENT_DUB = 3;
 
-const SceneDubView: React.FC<SceneProps> = observer(({ scene }) => { // <--- observer
+    const translateAll = async () => {
+        if (translatingAll || dubbingAll) return;
+
+        setTranslatingAll(true);
+
+        try {
+            await runWithConcurrency(
+                scene.shots_ordered,
+                MAX_CONCURRENT_TRANSLATE,
+                translateSub
+            );
+        } catch (error) {
+            console.error("Translate all failed:", error);
+        } finally {
+            setTranslatingAll(false);
+        }
+    };
+
+    const dubAll = async () => {
+        if (translatingAll || dubbingAll) return;
+
+        setDubbingAll(true);
+
+        try {
+            await runWithConcurrency(
+                scene.shots_ordered,
+                MAX_CONCURRENT_DUB,
+                dubVideo
+            );
+        } catch (error) {
+            console.error("Dub all failed:", error);
+        } finally {
+            setDubbingAll(false);
+        }
+    };
 
     return (
         <div>
             <h2>{scene.name}</h2>
 
-            <EditableJsonOptionSelect
-                field="settings/seed_audio/dub_dst"
-                localJson={scene.sceneJson}
-                default_val="ru"
-                values={[
-                    "zh", "en", "ja", "ko", "de", "fr",
-                    "pt-BR", "th", "id", "vi", "ms", "fil",
-                    "it", "ru", "nl", "pl", "tr", "sv",
-                    "es-ES", "es-MX", "ar", "pt-PT", "fi",
-                    "da", "no", "cs", "hu", "el", "ro", "hi"
-                ]}
-                label="dst"
+            <SettingsButton
+                buttons={<>
+                    <EditableJsonOptionSelect
+                        field="settings/seed_audio/dub_dst"
+                        localJson={scene.sceneJson}
+                        default_val="ru"
+                        values={language_codes}
+                        label="dst"
+                    />
+
+                    <Button
+                        size="sm"
+                        variant="outline-success"
+                        onClick={translateAll}
+                        disabled={translatingAll || dubbingAll}
+                    >
+                        Translate All
+                    </Button>
+
+                    <LoadingSpinner
+                        isLoading={translatingAll}
+                        asButton
+                    />
+
+                    <Button
+                        size="sm"
+                        variant="outline-primary"
+                        onClick={dubAll}
+                        disabled={translatingAll || dubbingAll}
+                    >
+                        Dub All
+                    </Button>
+
+                    <LoadingSpinner
+                        isLoading={dubbingAll}
+                        asButton
+                    />
+
+
+                </>}
+
+                content={<>
+
+                </>}
             />
 
+            {scene.shots_ordered.map((shot) => (
+                <ShotDubbingPreview
+                    key={shot.path}
+                    shot={shot}
+                    scene={scene}
+                    language_codes={language_codes}
+                />
+            ))}
 
-            {scene.shots_ordered.map((shot) => {
-
-                const shot_video = shot.getType(LocalVideo)[0];
-
-                const translateVideo = async () => {
-                    const target_language = scene.sceneJson?.getField("settings/seed_audio/dub_dst") ?? "ru";
-                    const video = await shot_video.uploadToR2();
-                    const result = await SeedanceAI.dubVideo({
-                        video,
-                        target_language,
-                    });
-
-                    console.log("Audio task ID:", result.id);
-                    console.log("Raw response:", result.raw);
-
-                    const audio = result.raw.content.audios[0];
-
-                    if (!audio) return;
-
-                    const res_media = await shot_video.parentFolder!.downloadFromUrl(
-                        audio.r2url,
-                        `sub_${target_language}`
-                    ) as LocalAudio;
-
-                    console.log("Translated audio:", res_media);
-                };
-
-
-                return <>
-                    <h3>{shot.name}</h3>
-                    {shot_video && <>
-                        <MediaVideo
-                            localVideo={shot_video}
-                            autoPlay={false}
-                            controls={true}
-                            height={500}
-                            playOnHover={false}
-                            draggable={false}
-                        />
-                        <br />
-
-                        <Button onClick={translateVideo} size="sm" variant="outline-success">
-                            Translate
-                        </Button>
-
-                        <br />
-
-                    </>}
-
-
-                    {shot.getType(LocalText).map((child) => {
-                        if (child.extension != "vtt") return null;
-
-                        return <>
-                            <div
-                                onClick={async () => {
-                                    console.log(child.text);
-                                }}
-                                title={child.text}
-                            >{child.name}</div>
-
-                        </>
-                    })}
-
-                    {shot.getType(LocalAudio).map((audio) => {
-                        return <div><AudioTextPreview localAudio={audio} /></div>
-                    })}
-
-
-                    <br />
-                    <br />
-                </>
-            })}
-
-
-            <div style={{ height: "500px" }}></div>
+            <div style={{ height: "500px" }} />
         </div>
     );
 });
 
-
-
-
 export default SceneDubView;
+
+
+async function runWithConcurrency<T>(
+    items: T[],
+    maxConcurrent: number,
+    task: (item: T) => Promise<void>
+) {
+    let index = 0;
+
+    const workers = Array.from(
+        { length: Math.min(maxConcurrent, items.length) },
+        async () => {
+            while (index < items.length) {
+                const currentIndex = index++;
+                await task(items[currentIndex]);
+            }
+        }
+    );
+
+    await Promise.all(workers);
+}

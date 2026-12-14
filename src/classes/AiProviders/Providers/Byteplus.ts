@@ -6,6 +6,7 @@ import { LocalImage } from "../../fileSystem/LocalImage";
 import { useUserStore } from "../../../contexts/GoogleUserContext";
 import AI_Utils, { type AIMessage } from "../AI_message_utils";
 import type { LocalVideo } from "../../fileSystem/LocalVideo";
+import {  uploadTextToR2 } from "../../fileSystem/LocalFile";
 
 
 
@@ -640,6 +641,7 @@ export class SeedanceAI implements AIProvider {
             source: string;
             target: string;
         }[];
+        subtitleText?: string;
     }) {
         const {
             video,
@@ -685,6 +687,9 @@ export class SeedanceAI implements AIProvider {
             throw new Error("Invalid glossary entry");
         }
 
+
+
+
         // Build content
         const content = [
             {
@@ -701,8 +706,25 @@ export class SeedanceAI implements AIProvider {
             target_language,
         };
 
+        // Custom target-language SRT
+        if (options.subtitleText) {
+            const srt = options.subtitleText;
+
+            const subtitleUrl = await uploadTextToR2(
+                srt,
+                "subtitle.srt",
+                "text/plain; charset=utf-8"
+            );
+
+            dubbing_config.custom_subtitle = {
+                format: "srt",
+                url: subtitleUrl
+            };
+        }
+
+
         // Include optional glossaries
-        if (glossaries.length > 0) {
+        if (!options.subtitleText && glossaries.length > 0) {
             dubbing_config.glossaries = glossaries.map(item => ({
                 source: item.source.trim(),
                 target: item.target.trim(),
@@ -1084,3 +1106,4 @@ export async function imageUrlToBase64(url: string): Promise<{
         mime: blob.type || "image/png",
     };
 }
+
