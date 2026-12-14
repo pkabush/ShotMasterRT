@@ -1,17 +1,12 @@
 import { observer } from "mobx-react-lite";
-import type { LocalVideo } from "../../../classes/fileSystem/LocalVideo";
 import { Button } from "react-bootstrap";
 import { MediaKitAI } from "../../../classes/AiProviders/Providers/Mediakit";
 import { EditableJsonOptionSelect } from "../../MediaComponents/LocalJson/EditableJsonTextField";
 import { SeedanceAI } from "../../../classes/AiProviders/Providers/Byteplus";
 import type { LocalAudio } from "../../../classes/fileSystem/LocalAudio";
+import type { LocalVideoProps } from "../../PropsGeneric";
 
 
-
-
-interface LocalVideoProps {
-    localVideo: LocalVideo;
-}
 
 export const BytePlus_MediaKitVideo: React.FC<LocalVideoProps> = observer(({ localVideo }) => {
 
@@ -36,7 +31,7 @@ export const BytePlus_MediaKitVideo: React.FC<LocalVideoProps> = observer(({ loc
                 }
 
                 console.log("[ENCHANCE] Payload", payload);
-                
+
                 const res = await MediaKitAI.enhanceVideo(payload);
                 console.log("[ENCHANCE Video] res", res);
 
@@ -44,9 +39,7 @@ export const BytePlus_MediaKitVideo: React.FC<LocalVideoProps> = observer(({ loc
 
                 shot.tasksJson!.addTask(res.task_id, {
                     provider: res.provider,
-                    geninfo: {
-
-                    }
+                    geninfo: {}
                 })
 
             }}>
@@ -113,26 +106,49 @@ export const BytePlus_MediaKitVideo: React.FC<LocalVideoProps> = observer(({ loc
         </div>
         <br />
 
+        <BytePlus_TranslateVideo localVideo={localVideo} />
+
+    </>
+});
+
+
+
+
+
+
+
+export const BytePlus_TranslateVideo: React.FC<LocalVideoProps> = observer(({ localVideo }) => {
+
+    const translateVideo = async () => {
+        const video = await localVideo.uploadToR2();
+
+        const result = await SeedanceAI.dubVideo({
+            video,
+            target_language:
+                localVideo.mediaJson?.getField("settings/seed_audio/dub_dst") ?? "ru",
+        });
+
+        console.log("Audio task ID:", result.id);
+        console.log("Raw response:", result.raw);
+
+        const audio = result.raw.content.audios[0];
+
+        if (!audio) return;
+
+        const res_media = await localVideo.parentFolder!.downloadFromUrl(
+            audio.r2url,
+            result.id
+        ) as LocalAudio;
+
+        console.log("Translated audio:", res_media);
+    };
+
+    return (
         <div className="btn-group mb-2" role="group">
-            <Button size="sm" variant="outline-success"
-                onClick={async () => {
-                    const video = await localVideo.uploadToR2();
-
-                    const result = await SeedanceAI.dubVideo({
-                        video,
-                        target_language: localVideo.mediaJson?.getField("settings/seed_audio/dub_dst") ?? "ru",
-                    });
-
-                    console.log("Audio task ID:", result.id);
-                    console.log("Raw response:", result.raw);
-
-                    if (result.raw.content.audios[0]) {
-                        console.log(result.raw.content.audios[0].r2url);
-                        const res_media = await localVideo.parentFolder!.downloadFromUrl(result.raw.content.audios[0].r2url, result.id) as LocalAudio;
-                        console.log(res_media);
-                    }
-
-                }}
+            <Button
+                size="sm"
+                variant="outline-success"
+                onClick={translateVideo}
             >
                 Translate Video
             </Button>
@@ -141,18 +157,15 @@ export const BytePlus_MediaKitVideo: React.FC<LocalVideoProps> = observer(({ loc
                 field="settings/seed_audio/dub_dst"
                 localJson={localVideo.mediaJson}
                 default_val="ru"
-                values={["zh", "en", "ja", "ko", "de", "fr"
-                    , "pt-BR", "th", "id", "vi", "ms", "fil"
-                    , "it", "ru", "nl", "pl", "tr", "sv"
-                    , "es-ES", "es-MX", "ar", "pt-PT", "fi"
-                    , "da", "no", "cs", "hu", "el", "ro", "hi"]}
+                values={[
+                    "zh", "en", "ja", "ko", "de", "fr",
+                    "pt-BR", "th", "id", "vi", "ms", "fil",
+                    "it", "ru", "nl", "pl", "tr", "sv",
+                    "es-ES", "es-MX", "ar", "pt-PT", "fi",
+                    "da", "no", "cs", "hu", "el", "ro", "hi"
+                ]}
                 label="dst"
             />
         </div>
-
-
-
-
-
-    </>
+    );
 });

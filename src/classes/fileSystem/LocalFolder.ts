@@ -8,6 +8,7 @@ import { LocalVideo } from "./LocalVideo";
 import { WORKER_URL } from "../../contexts/GoogleUserContext";
 import { unzipSync, zipSync } from "fflate";
 import { LocalJson } from "./LocalJson";
+import { LocalText } from "./LocalText";
 
 export class LocalFolder extends LocalItem {
     handle: FileSystemDirectoryHandle;
@@ -642,7 +643,8 @@ export const file_type_map: [typeof LocalFile, string[]][] = [
     [LocalImage, ["png", "jpg", "jpeg", "gif", "webp"]],
     [LocalVideo, ["mp4", "mov", "webm", "avi"]],
     [LocalAudio, ["mp3", "wav", "m4a"]],
-    [LocalJson, ["json"]]
+    [LocalJson, ["json"]],
+    [LocalText,["vtt"]]
 ];
 
 

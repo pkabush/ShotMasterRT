@@ -32,6 +32,11 @@ export class LocalFile extends LocalItem {
     return dotIndex !== -1 ? this.name.slice(0, dotIndex) : this.name;
   }
 
+  get extension(): string {
+    const dotIndex = this.name.lastIndexOf(".");
+    return dotIndex !== -1 ? this.name.slice(dotIndex + 1) : "";
+  }
+
   async getFile(forceRefresh = false): Promise<File> {
     if (!this._file || forceRefresh) {
       const file = await this.handle.getFile();

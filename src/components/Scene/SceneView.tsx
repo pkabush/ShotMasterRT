@@ -1,5 +1,4 @@
 import { observer } from "mobx-react-lite";
-import type { Scene } from "../../classes/Scene";
 import { Badge, Button, Stack } from "react-bootstrap";
 import SimpleButton from "../Atomic/SimpleButton";
 import TabsContainer from "../Atomic/Containers/TabsContainer";
@@ -12,14 +11,13 @@ import ResizableContainer from "../Atomic/Containers/ResizableContainer";
 import ShotStripPreview from "./ShotStripPreview";
 import { SceneTimelineView } from "./TimelineView";
 import { SceneContextMenuWrapper } from "./SceneContextMenu";
+import type { SceneProps } from "../PropsGeneric";
+import SceneDubView from "./DubbingView";
 
 
-export interface SceneViewProps {
-    scene: Scene;
-}
 
 
-export const SceneView: React.FC<SceneViewProps> = observer(({ scene }) => {
+export const SceneView: React.FC<SceneProps> = observer(({ scene }) => {
     return <div>
         <Stack direction="horizontal">
             <SceneContextMenuWrapper scene={scene}>
@@ -34,14 +32,15 @@ export const SceneView: React.FC<SceneViewProps> = observer(({ scene }) => {
                 Scene: <SceneInfoCard scene={scene} />,
                 Shots: <ShotsInfoStrip scene={scene} />,
                 Timeline: <SceneTimelineView scene={scene} />,
-                NodeMaster: <SceneNodegraphSelect scene={scene} />
+                NodeMaster: <SceneNodegraphSelect scene={scene} />,
+                SceneDub: <SceneDubView scene={scene} />
             }}
         />
     </div>;
 });
 
 
-const SceneNodegraphSelect = observer(({ scene }: SceneViewProps) => {
+const SceneNodegraphSelect = observer(({ scene }: SceneProps) => {
     const [showShotsPanel, setShowShotsPanel] = useState(false);
     const [autoplay, setAutoplay] = useState(true);
 

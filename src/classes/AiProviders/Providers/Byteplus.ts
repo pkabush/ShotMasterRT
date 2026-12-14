@@ -5,6 +5,7 @@ import { LocalImage } from "../../fileSystem/LocalImage";
 //import { getSeedanceSendImages } from "../../components/BytePlus/SeedanceHelper";
 import { useUserStore } from "../../../contexts/GoogleUserContext";
 import AI_Utils, { type AIMessage } from "../AI_message_utils";
+import type { LocalVideo } from "../../fileSystem/LocalVideo";
 
 
 
@@ -204,13 +205,8 @@ export class SeedanceAI implements AIProvider {
             if (await url.getByteplusAssetStatus()) {
                 parsed_url = "asset://" + url.mediaJson?.getField("byteplus_id");
             }
-            //else if (getSeedanceSendImages())
-            //    parsed_url = await url.uploadToR2();
             else {
-                // Upload To Storage ALWAYS
                 parsed_url = await url.uploadToR2();
-                //const base64 = await url.getBase64();
-                //parsed_url = `data:${base64.mime};base64,${base64.rawBase64}`;
             }
         }
         else {
@@ -224,11 +220,20 @@ export class SeedanceAI implements AIProvider {
         };
     }
 
-    public static videoMsg(
-        url: string,
+    public static async videoMsg(
+        video: LocalVideo,
         role: "reference_video" = "reference_video"
-    ): SeedanceContent {
-        if (!url) throw new Error("videoMsg requires a url");
+    ): Promise<SeedanceContent> {
+        let url;
+
+        if (await video.getByteplusAssetStatus()) {
+            url = "asset://" + video.mediaJson?.getField("byteplus_id");
+        }
+        else {
+            //url = await video.uploadToR2();
+            url = await video.getWebUrl();
+        }
+
         return {
             type: "video_url",
             video_url: { url },

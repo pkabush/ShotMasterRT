@@ -106,8 +106,7 @@ export const SeedanceNode = memo(
                     }
                     // Video Refs
                     if (reference instanceof LocalVideo) {
-                        const webUrl = await reference.getWebUrl();
-                        content.push(SeedanceAI.videoMsg(webUrl));
+                        content.push(await SeedanceAI.videoMsg(reference));
                         has_video = true;
                     }
                     // Audio Refs

@@ -303,8 +303,7 @@ const VideoEditWindow: React.FC<VideoEditWindowProps> = ({
                                                 if (!shot) return;
 
                                                 // video
-                                                const webUrl = await localVideo.getWebUrl();
-                                                content.push(SeedanceAI.videoMsg(webUrl))
+                                                content.push(await SeedanceAI.videoMsg(localVideo))
 
                                                 // prompt
                                                 const prompt = localVideo.mediaJson?.getField("video_edit_prompt")
@@ -331,9 +330,8 @@ const VideoEditWindow: React.FC<VideoEditWindowProps> = ({
                                                 // TODO Video
                                                 const video_refs = await localVideo.references?.getActiveType(LocalVideo) ?? []
                                                 for (const video_ref of video_refs) {
-                                                    const webUrl = await video_ref.getWebUrl();
                                                     content.push(
-                                                        SeedanceAI.videoMsg(webUrl)
+                                                        await SeedanceAI.videoMsg(video_ref)
                                                     )
                                                 }
 

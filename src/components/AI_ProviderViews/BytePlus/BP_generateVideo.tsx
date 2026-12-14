@@ -138,10 +138,7 @@ export const BytePlus_GenerateVideo: React.FC<BytePlus_GenerateVideoProps> = obs
                                         // TODO Video                                        
                                         const video_refs = await shot.references?.getActiveType(LocalVideo) ?? []
                                         for (const video_ref of video_refs) {
-                                            const webUrl = await video_ref.getWebUrl();
-                                            content.push(
-                                                SeedanceAI.videoMsg(webUrl)
-                                            )
+                                            content.push(await SeedanceAI.videoMsg(video_ref))
                                             has_video = true;
                                         }
 
