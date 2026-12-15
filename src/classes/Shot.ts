@@ -17,7 +17,7 @@ import { MediaFolder } from './fileSystem/MediaFolder';
 
 
 
-export class Shot extends LocalFolder {
+export class Shot extends MediaFolder {
   shotJson: LocalJson | null = null;
   nodeGraphJson: LocalJson | null = null;
   references: Tags | null = null;

@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import { Group, Panel, Separator } from "react-resizable-panels";
 import LoadingButton from "../../Atomic/LoadingButton";
-import SimpleSelect from "../../Atomic/SimpleSelect";
-import { KlingAI } from "../../../classes/AiProviders/Providers/KlingAI";
 import { LocalVideo } from "../../../classes/fileSystem/LocalVideo";
 import MediaGalleryVideo from "../../MediaComponents/MediaGalleryVideo";
 import TabsContainer from "../../Atomic/Containers/TabsContainer";
@@ -10,8 +8,6 @@ import MediaGalleryPreview from "../../MediaComponents/MediaGallerPreview";
 import BottomCenterLabel from "../../Atomic/MediaElements/BottomCenterLabel";
 import type { MediaFolder } from "../../../classes/fileSystem/MediaFolder";
 import EditableJsonTextField, { EditableJsonBooleanSelect, EditableJsonToggleField } from "../../MediaComponents/LocalJson/EditableJsonTextField";
-import type { LocalImage } from "../../../classes/fileSystem/LocalImage";
-import RefImagesPreview from "../../MediaComponents/RefImagesPreview";
 import { Button, Stack } from "react-bootstrap";
 import { SeedanceAI } from "../../../classes/AiProviders/Providers/Byteplus";
 import { TagsFolderContainer } from "../../ReferencesView/FolderTagsContainer";
@@ -21,7 +17,6 @@ import { ai_providers } from "../../../classes/AiProviders/AI_provider";
 import { WorkflowOptionSelect } from "../../MediaComponents/LocalJson/WorkflowOptionSelect";
 import type { Shot } from "../../../classes/Shot";
 import { LocalAudio } from "../../../classes/fileSystem/LocalAudio";
-import { trimVideo } from "../../../classes/Ffmpeg/FFmpegService";
 import { MiniVideoEditor } from "../../MediaComponents/MiniVideoEditor";
 import { faScissors } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -31,81 +26,16 @@ import { BytePlus_MediaKitVideo } from "../../AI_ProviderViews/BytePlus/BP_Media
 
 interface VideoEditWindowProps {
     localVideo: LocalVideo;
-    onVideoTaskCreated?: (result: any) => void;
     onClose?: () => void;
-    reference_images?: LocalImage[];
 }
 
 
-
-type OmniMode = typeof KlingAI.options.omni_video.mode[keyof typeof KlingAI.options.omni_video.mode];
-type OmniModel = typeof KlingAI.options.omni_video.model[keyof typeof KlingAI.options.omni_video.model];
-type KeepOriginalSound = typeof KlingAI.options.omni_video.video.keep_original_sound[keyof typeof KlingAI.options.omni_video.video.keep_original_sound];
-
 const VideoEditWindow: React.FC<VideoEditWindowProps> = ({
     localVideo,
-    onVideoTaskCreated,
     onClose,
-    reference_images = [],
 }) => {
     const project = Project.getProject();
     const seedance_edit_wf = "seedance_edit_video";
-
-    const [generating, setGenerating] = useState(false);
-    const [useReferences, setUseReferences] = useState(false);
-    const [mode, setMode] = useState<OmniMode>(KlingAI.options.omni_video.mode.pro);
-    const [model, setModel] = useState<OmniModel>(KlingAI.options.omni_video.model.o1);
-    const [keepSound, setKeepSound] = useState<KeepOriginalSound>(KlingAI.options.omni_video.video.keep_original_sound.yes);
-
-    const handleGenerate = async () => {
-        setGenerating(true);
-        try {
-            const webUrl = await localVideo.getWebUrl();
-            const prompt = localVideo.mediaJson?.getField("video_edit_prompt");
-            const image_list = [];
-
-            if (useReferences) {
-                for (const refImage of reference_images) {
-                    image_list.push({
-                        image_url: (await refImage.getBase64()).rawBase64,
-                    });
-                }
-            }
-
-
-            const result = await KlingAI.omniVideo({
-                prompt: prompt,
-                model: model,
-                mode,
-                video_list: [
-                    {
-                        video_url: webUrl,
-                        refer_type: KlingAI.options.omni_video.video.refer_type.base,
-                        keep_original_sound: keepSound,
-                    },
-                ],
-                image_list: image_list.length ? image_list : undefined,
-            });
-
-            (result as any).geninfo = {
-                workflow: "kling_VideoEditO1",
-                prompt: prompt,
-                model: model,
-                source: localVideo.path,
-                refs: useReferences ? reference_images.map(img => img.path) : undefined,
-                kling: {
-                    mode: mode,
-                    keep_original_sound: keepSound,
-                }
-            }
-
-            onVideoTaskCreated?.(result);
-        } catch (err) {
-            console.error("GenerateVideoEdit failed:", err);
-        } finally {
-            setGenerating(false);
-        }
-    };
 
     const [useVideoEditor, setUseVideoEditor] = useState(false);
 
@@ -129,7 +59,6 @@ const VideoEditWindow: React.FC<VideoEditWindowProps> = ({
                     ✕
                 </button>
             )}
-
 
 
             <Group orientation="horizontal" style={{ height: "100%" }}>
@@ -172,70 +101,15 @@ const VideoEditWindow: React.FC<VideoEditWindowProps> = ({
                     <div className="d-flex flex-column h-100 p-3" style={{ height: "100%" }}>
                         <TabsContainer
                             tabs={{
+                                /**
                                 VideoEdit:
-                                    <div className="flex-grow-1 d-flex flex-column">
+                                    <KlingVideoEdit
+                                        localVideo={localVideo}
+                                        reference_images={reference_images}
+                                        onVideoTaskCreated={onVideoTaskCreated}
+                                    />,
+                                */
 
-                                        {false && <Button onClick={async () => {
-                                            console.log(localVideo, localVideo.duration, localVideo.start_timecode);
-                                            localVideo.log();
-
-                                            const blob = await trimVideo(localVideo);
-                                            const url = URL.createObjectURL(blob);
-                                            window.open(url);
-                                        }}> TRIM </Button>}
-
-
-
-                                        {/** REFS Toggle */}
-                                        <label className="d-flex align-items-center gap-2 mb-2">
-                                            <input
-                                                type="checkbox"
-                                                checked={useReferences}
-                                                onChange={(e) => setUseReferences(e.target.checked)}
-                                            />
-                                            Use References
-                                        </label>
-                                        <RefImagesPreview images={reference_images} />
-
-
-
-                                        <>
-                                            <>Prompt : </>
-                                            <EditableJsonTextField localJson={localVideo.mediaJson} field={"video_edit_prompt"} fitHeight />
-                                        </>
-
-
-                                        <SimpleSelect
-                                            label="Model:"
-                                            value={model}
-                                            options={Object.values(KlingAI.options.omni_video.model)}
-                                            onChange={(val: string) => setModel(val as OmniModel)}
-                                        />
-
-                                        <SimpleSelect
-                                            label="Mode:"
-                                            value={mode}
-                                            options={Object.values(KlingAI.options.omni_video.mode)}
-                                            onChange={(val: string) => setMode(val as OmniMode)}
-                                        />
-
-                                        <SimpleSelect
-                                            label="Keep Original Sound:"
-                                            value={keepSound}
-                                            options={Object.values(
-                                                KlingAI.options.omni_video.video.keep_original_sound
-                                            )}
-                                            onChange={(val: string) =>
-                                                setKeepSound(val as KeepOriginalSound)
-                                            }
-                                        />
-
-                                        <LoadingButton
-                                            onClick={handleGenerate}
-                                            label="Generate"
-                                            is_loading={generating}
-                                        />
-                                    </div>,
                                 Seedance_Edit:
                                     <div className="flex-grow-1 d-flex flex-column">
 
@@ -360,7 +234,7 @@ const VideoEditWindow: React.FC<VideoEditWindowProps> = ({
                                                 })
                                             }}
                                             label="Generate"
-                                            is_loading={generating}
+                                            is_loading={false}
                                         />
 
 
@@ -390,7 +264,7 @@ const VideoEditWindow: React.FC<VideoEditWindowProps> = ({
 
                                 </>,
                                 MediaKit: <>
-                                    <BytePlus_MediaKitVideo localVideo={localVideo}/>
+                                    <BytePlus_MediaKitVideo localVideo={localVideo} />
                                 </>
                             }} />
                     </div>

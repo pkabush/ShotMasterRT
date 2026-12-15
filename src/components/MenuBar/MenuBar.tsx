@@ -1,5 +1,5 @@
 // MenuBar.tsx
-import { Navbar, Nav, Container, NavDropdown } from 'react-bootstrap';
+import { Navbar, Nav, Container, NavDropdown, Button } from 'react-bootstrap';
 
 
 import { Project } from '../../classes/fileSystem/Project';
@@ -99,8 +99,14 @@ export const MenuBar = observer(({
 
           {/** END portion */}
           <Nav className="ms-auto" style={{ marginRight: '220px' }}>
-            {project &&
-              <ProjectPicker project={project} />
+            {project?.project_name ?
+              <span className="text-warning">{project.project_name}</span>
+              :
+              <>
+                <Button variant="outline-danger" size="sm">PROJECT NOT SET </Button>
+                {project && <ProjectPicker project={project} />}
+              </>
+
             }
           </Nav>
 

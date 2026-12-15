@@ -10,6 +10,7 @@ import EditableJsonTextField, { EditableJsonToggleField } from "../../MediaCompo
 
 import type { Provider } from "../../../classes/AiProviders/CostTracker";
 import { StringEditField } from "./StringEditField";
+import { ProjectPicker } from "../../MenuBar/ProjectPicker/ProjectPicker";
 
 interface SettingsViewProps {
   project: Project;
@@ -24,6 +25,9 @@ export const SettingsView: React.FC<SettingsViewProps> = observer(({ project }) 
   return (
     <div style={{ padding: 20 }} className="user-select-none">
       <h3 onClick={() => { project.log() }}>Settings</h3>
+
+      <ProjectPicker project={project} />
+      <br/>
 
       {false && <>
         <StringEditField

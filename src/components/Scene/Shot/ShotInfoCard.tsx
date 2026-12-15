@@ -129,6 +129,7 @@ const ShotInfoCard: React.FC<Props> = observer(({ shot }) => {
           ,
 
           "Output": <>
+            <MediaFolderGallery mediaFolder={shot} />
             <MediaFolderGallery mediaFolder={shot.MediaFolder_genVideo} />
             <MediaFolderGallery mediaFolder={shot.MediaFolder_results} />
             <MediaFolderGallery mediaFolder={shot.MediaFolder_refVideo} />

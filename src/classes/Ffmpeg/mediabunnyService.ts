@@ -134,7 +134,6 @@ export async function mb_createVideoFromImageAndAudio(
 */
 
 
-
 export async function mb_createVideoFromImageAndAudio(
   imageBlob: Blob,
   audioBlob: Blob,
@@ -247,5 +246,202 @@ export async function mb_createVideoFromImageAndAudio(
     });
   } finally {
     imageBitmap.close();
+  }
+}
+
+
+
+interface CompressVideoOptions {
+  targetHeight?: number;
+  bitrate?: number;
+  vertical?: boolean;
+  onProgress?: (progress: number) => void;
+  log?: boolean;
+}
+
+export async function mb_compressLocalVideo(
+  localVideo: LocalVideo,
+  options: CompressVideoOptions = {}
+): Promise<Blob> {
+
+  const {
+    targetHeight,
+    bitrate = 2_500_000,
+    vertical = true,
+    onProgress,
+    log = true,
+  } = options;
+
+  const startTime = performance.now();
+
+  const logInfo = (...args: unknown[]) => {
+    if (log) console.log("[Mediabunny]", ...args);
+  };
+
+  const formatSize = (bytes: number) => {
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  };
+
+  const formatTime = (seconds: number) => {
+    if (!Number.isFinite(seconds)) return "--";
+
+    const minutes = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+
+    return `${minutes}:${secs.toString().padStart(2, "0")}`;
+  };
+
+  try {
+    logInfo("Starting video compression...");
+    localVideo.log();
+
+    // 1. Load input
+    const file = await localVideo.getFile();
+
+    logInfo("Original file:", file.name, formatSize(file.size));
+
+    const input = new Input({
+      formats: ALL_FORMATS,
+      source: new BlobSource(file),
+    });
+
+    // 2. Read video information
+    const videoTrack = await input.getPrimaryVideoTrack();
+
+    if (!videoTrack) {
+      throw new Error("No video track found");
+    }
+
+    const originalWidth = videoTrack.displayWidth;
+    const originalHeight = videoTrack.displayHeight;
+
+    const duration = await input.computeDuration();
+
+    logInfo("Original resolution:", `${originalWidth}x${originalHeight}`);
+    logInfo("Duration:", formatTime(duration));
+    logInfo("Target bitrate:", `${(bitrate / 1_000_000).toFixed(2)} Mbps`);
+
+    // 3. Configure video options
+    const videoOptions: {
+      width?: number;
+      height?: number;
+      fit?: "contain";
+      bitrate: number;
+    } = {
+      bitrate,
+    };
+
+    if (targetHeight !== undefined) {
+      if (!Number.isFinite(targetHeight) || targetHeight <= 0) {
+        throw new Error("targetHeight must be greater than zero");
+      }
+
+      const targetDimension = vertical
+        ? originalWidth
+        : originalHeight;
+
+      const scale = Math.min(1, targetHeight / targetDimension);
+
+      videoOptions.width =
+        Math.max(2, Math.floor(originalWidth * scale / 2) * 2);
+
+      videoOptions.height =
+        Math.max(2, Math.floor(originalHeight * scale / 2) * 2);
+
+      videoOptions.fit = "contain";
+    }
+    // 4. Configure output
+    const output = new Output({
+      format: new Mp4OutputFormat(),
+      target: new BufferTarget(),
+    });
+
+    const conversion = await Conversion.init({
+      input,
+      output,
+      video: videoOptions,
+    });
+
+    if (!conversion.isValid) {
+      throw new Error(
+        `Invalid conversion: ${JSON.stringify(conversion.discardedTracks)}`
+      );
+    }
+
+    // 5. Progress tracking
+    let lastLoggedProgress = -1;
+
+    conversion.onProgress = (progress, processedTime) => {
+      const percentage = Math.floor(progress * 100);
+
+      const elapsed = (performance.now() - startTime) / 1000;
+
+      const eta =
+        progress > 0
+          ? (elapsed / progress) * (1 - progress)
+          : Infinity;
+
+      // Update UI callback
+      onProgress?.(percentage);
+
+      // Log every 5%
+      const progressStep = Math.floor(percentage / 5) * 5;
+
+      if (progressStep !== lastLoggedProgress) {
+        lastLoggedProgress = progressStep;
+
+        logInfo(
+          `Progress: ${percentage}%`,
+          `| Processed: ${formatTime(processedTime)}/${formatTime(duration)}`,
+          `| Elapsed: ${formatTime(elapsed)}`,
+          `| ETA: ${formatTime(eta)}`
+        );
+      }
+    };
+
+    // 6. Execute conversion
+    logInfo("Encoding started...");
+
+    await conversion.execute();
+
+    // 7. Get result
+    const resultBuffer = output.target.buffer;
+
+    if (!resultBuffer) {
+      throw new Error("Video compression produced no output");
+    }
+
+    const blob = new Blob([resultBuffer], {
+      type: "video/mp4",
+    });
+
+    const elapsed = (performance.now() - startTime) / 1000;
+
+    const savedBytes = file.size - blob.size;
+    const savedPercentage =
+      file.size > 0
+        ? (savedBytes / file.size) * 100
+        : 0;
+
+    // 8. Final logging
+    logInfo("Compression completed!");
+    logInfo("------------------------------");
+    logInfo("Original size:", formatSize(file.size));
+    logInfo("Compressed size:", formatSize(blob.size));
+    logInfo(
+      "Saved:",
+      formatSize(Math.max(0, savedBytes)),
+      `(${savedPercentage.toFixed(1)}%)`
+    );
+    logInfo("Processing time:", formatTime(elapsed));
+    logInfo("------------------------------");
+
+    onProgress?.(100);
+
+    return blob;
+
+  } catch (error) {
+    console.error("[Mediabunny] Compression failed:", error);
+    throw error;
   }
 }

@@ -11,8 +11,6 @@ import type { LocalMedia } from "../../classes/fileSystem/LocalMedia";
 import ImageEditWindow from "./EditWindows/ImageEditWindow";
 import { LocalVideo } from "../../classes/fileSystem/LocalVideo";
 import VideoEditWindow from "./EditWindows/VideoEditWindow";
-import { Shot } from "../../classes/Shot";
-import { ai_providers } from "../../classes/AiProviders/AI_provider";
 import GrayscaleOverlay from "../Atomic/MediaElements/GrayscaleOverlay";
 import AddOutline from "../Atomic/MediaElements/AddOutline";
 import MediaItemTags from "../Atomic/MediaElements/MediaItemTags";
@@ -113,17 +111,7 @@ export const MediaFolderGallery: React.FC<MediaFolderGalleryProps> = observer(
                                         <>
                                             <VideoEditWindow
                                                 localVideo={mediaFolder.selectedMedia as LocalVideo} // must be LocalVideo
-                                                onVideoTaskCreated={async (task_info) => {
-                                                    console.log("Video task created:", task_info);
-                                                    const shot = mediaFolder.shot as Shot;
-                                                    shot.tasksJson!.addTask(task_info.id, { provider: ai_providers.KLING, workflow: task_info.workflow, geninfo: task_info.geninfo })
-                                                }}
                                                 onClose={() => mediaFolder.setSelectedMedia(null)}
-                                                reference_images={
-                                                    mediaFolder.parentFolder instanceof Shot
-                                                        ? (mediaFolder.parentFolder.MediaFolder_results?.getMediaWithTag("ref_frame") as LocalImage[]) ?? []
-                                                        : []
-                                                }
                                             />
                                         </>
                                     ) : null

@@ -16,6 +16,11 @@ export async function postToWorker(
         const username = useUserStore.getState().user?.name ?? "";
         const project = Project.getProject();
 
+        if (!project.project_name?.trim()) {
+            window.alert("ERROR: Project NOT set. Please Set Project!");
+            return;
+        }
+
         const params = new URLSearchParams({
             project_name: project.project_name,
             folder: project.name,

@@ -33,12 +33,12 @@ export const ProjectPicker = observer(({ project }: ProjectPickerProps) => {
 
     return (
 
-        <div className="d-flex justify-content-end align-items-center">
+        <div className="d-flex">          
             <EditableJsonOptionSelect
                 field='canoe_project_name'
                 localJson={project.projinfo}
-                default_val='personal'
-                values={["personal", ...projects]}
+                default_val=''
+                values={["", ...projects]}
             />
 
             <Button onClick={fetchProjects} size="sm" variant="outline-secondary">
