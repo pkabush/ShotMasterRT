@@ -186,10 +186,15 @@ export const TagsFolderContainer: React.FC<TagsContainerProps> = observer(({
                                                         </LocalMediaProvider>
                                                 }
 
+                                            {/**BP Status Tag */}
+                                            <div className="ms-auto mx-2">
+                                                { media && <BPStatusTag localMedia={media} />}
+                                            </div>
+
+
                                                 <Button
                                                     size="sm"
                                                     variant="outline-warning"
-                                                    className="ms-auto"
                                                     onClick={() => { tags.addTag(tag) }}>
                                                     Add
                                                 </Button>

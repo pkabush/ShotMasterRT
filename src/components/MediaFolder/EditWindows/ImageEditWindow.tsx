@@ -77,6 +77,7 @@ const ImageEditWindow: React.FC<ImageEditWindowProps> = observer(({
         :
         localImage.mediaJson?.getField("image_edit_prompt");
       const ref_images = localImage.references?.active_images ?? [];
+
       let genImage: LocalImage | null = null;
 
       const images = [localImage, ...ref_images]
