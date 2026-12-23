@@ -224,6 +224,11 @@ export class LocalFolder extends LocalItem {
 
 
     async downloadFromUrl(url: string, filename?: string): Promise<LocalFile | null> {
+        const handle = await this.saveDownload(url, filename);
+        return handle ? this.load_file(handle) : null;
+    }
+
+    async saveDownload(url: string, filename?: string): Promise<FileSystemFileHandle | null> {
         console.log("[LocalFolder] Download From URL");
         if (!this.handle) { throw new Error("Folder not loaded"); }
 
@@ -265,8 +270,7 @@ export class LocalFolder extends LocalItem {
             await writable.write(blob);
             await writable.close();
 
-            const newMedia = await this.load_file(fileHandle);
-            return newMedia;
+            return fileHandle;
 
         } catch (err) {
             console.error("Failed to download media from URL:", err);

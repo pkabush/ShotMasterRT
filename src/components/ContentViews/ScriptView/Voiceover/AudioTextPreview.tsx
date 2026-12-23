@@ -9,12 +9,14 @@ interface AudioTextPreviewProps {
     localAudio: LocalAudio;
     label?: string;
     onPlay?: () => void;
+    audioElementRef?: (element: HTMLAudioElement | null) => void;
 }
 
 const AudioTextPreview: React.FC<AudioTextPreviewProps> = ({
     localAudio,
     label,
     onPlay,
+    audioElementRef,
 }) => {
     const audioRef = useRef<HTMLAudioElement>(null);
     const [playing, setPlaying] = useState(false);
@@ -75,7 +77,10 @@ const AudioTextPreview: React.FC<AudioTextPreviewProps> = ({
         <span style={{ display: "inline-flex", flexDirection: "column" }}>
             <LocalAudioComponent
                 localAudio={localAudio}
-                ref={audioRef}
+                ref={element => {
+                    audioRef.current = element;
+                    audioElementRef?.(element);
+                }}
                 onPlay={handlePlay}
                 onPause={handlePause}
                 onEnded={() => {

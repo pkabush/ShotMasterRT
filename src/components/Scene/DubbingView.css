@@ -1,0 +1,39 @@
+.table.dub-summary {
+    table-layout: fixed;
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 18px;
+    overflow-wrap: anywhere;
+}
+
+.table.dub-summary > :is(thead, tbody) > tr > * {
+    padding: 2px 3px;
+}
+
+.dub-summary tbody button.btn {
+    font: inherit;
+    border: 0;
+}
+
+.table > tbody > tr.dub-selected > * {
+    --bs-table-bg: #193449;
+    --bs-table-hover-bg: #20415b;
+    --bs-table-color: #edf6ff;
+    --bs-table-hover-color: #edf6ff;
+    --bs-success-text-emphasis: #8ce5b5;
+    --bs-secondary-color: #afc4d6;
+}
+
+.table > tbody > tr.dub-selected > th {
+    border-left: 3px solid #65baff;
+}
+
+.table > tbody > tr > td.dub-present {
+    background-image: linear-gradient(#19875440, #19875440);
+    color: #83e5af;
+}
+
+.table > tbody > tr > td.dub-missing {
+    background-image: linear-gradient(#dc354528, #dc354528);
+    color: #ffa6ae;
+}
