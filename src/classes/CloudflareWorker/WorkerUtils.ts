@@ -14,9 +14,10 @@ export async function postToWorker(
     try {
         const debug_log = useDebugStore.getState().debug_log ? "true" : "false";
         const username = useUserStore.getState().user?.name ?? "";
+        const admin = useUserStore.getState().user?.admin ?? false;
         const project = Project.getProject();
 
-        if (!project.project_name?.trim()) {
+        if (!project.project_name?.trim() && !admin ) {
             window.alert("ERROR: Project NOT set. Please Set Project!");
             return;
         }

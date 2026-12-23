@@ -175,6 +175,8 @@ export class SeedanceAI implements AIProvider {
             models: {
                 "seed_2.0": "dreamina-seedance-2-0-260128",
                 "seed_2.5": "dreamina-seedance-2-5-260628",
+                "seed_2.6": "dreamina-seedance-2-6-261215",
+                "seed_2.6-flash": "dreamina-seedance-2-6-flash-261215",                
             }
 
         },
