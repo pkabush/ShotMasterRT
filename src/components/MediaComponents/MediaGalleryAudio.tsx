@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite';
 interface Props {
   localAudio: LocalAudio;
   height?: number;
-  width?: number;
+  width?: number | string;
   onClick?: () => void;
   autoPlay?: boolean;
   loop?: boolean;
@@ -23,7 +23,7 @@ const MediaGalleryAudio: React.FC<Props> = ({
 }) => {
   return (
     <div
-      className="position-relative d-inline-flex flex-column align-items-center justify-content-center"
+      className="nodrag position-relative d-inline-flex flex-column align-items-center justify-content-center"
       style={{
         height,
         width,
@@ -37,7 +37,11 @@ const MediaGalleryAudio: React.FC<Props> = ({
     >
       <div
         className="text-center text-truncate w-100"
-        style={{ fontSize: '0.8rem', marginBottom: '5px' }}
+        draggable
+        onDragStart={(event) => {
+          event.dataTransfer.setData('LocalFilePath', localAudio.path);
+        }}
+        style={{ fontSize: '0.8rem', marginBottom: '5px', cursor: 'grab' }}
         title={localAudio.name}
       >
         {localAudio.name}
@@ -45,6 +49,7 @@ const MediaGalleryAudio: React.FC<Props> = ({
 
       <LocalAudioComponent
         localAudio={localAudio}
+        onClick={(event) => event.stopPropagation()}
         controls
         autoPlay={autoPlay}
         loop={loop}

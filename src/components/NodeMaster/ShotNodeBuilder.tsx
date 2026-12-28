@@ -33,6 +33,7 @@ import { faClapperboard, faCopy, faFileArrowDown, faFilm, faFloppyDisk, faPlus, 
 import { Scene } from "../../classes/Scene";
 import { GptNodeDefinition } from "./Nodes/GptNode";
 import { TimelineNodeDefinition } from "./Nodes/TimeLineNode";
+import { VoiceDubLineSelector } from "./Nodes/VoiceDubLineSelector";
 import { ScriptNodeDefinition } from "./Nodes/ScriptNode";
 import { TestNodeDefinition } from "./Nodes/TestNode";
 import type { NodeDefinitionMetadata } from "./NodeDefinition/NodeDefinition";
@@ -53,6 +54,7 @@ export const nodeDefinitions = {
     tasksNode: ShotTasksNodeDefinition,
     mergeNode: MergeNodeDefinition,
     timelineNode: TimelineNodeDefinition,
+    voiceDubLineSelector: VoiceDubLineSelector,
     scriptNode: ScriptNodeDefinition,
     testNode: TestNodeDefinition,
     localFileToPathNode: LocalFileToPathNodeDefinition,

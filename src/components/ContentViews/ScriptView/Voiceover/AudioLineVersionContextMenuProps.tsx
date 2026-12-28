@@ -37,6 +37,14 @@ const AudioLineVersionContextMenu: React.FC<AudioLineVersionContextMenuProps> = 
                         Select
                     </ContextMenu.Item>
 
+                    <ContextMenu.Item
+                        className="px-3 py-2 text-light"
+                        style={{ cursor: "pointer", outline: "none" }}
+                        onSelect={() => void localAudio.copyToClipboard()}
+                    >
+                        Copy
+                    </ContextMenu.Item>
+
                     <ContextMenu.Separator className="border-top border-secondary my-1" />
 
                     <ContextMenu.Item
