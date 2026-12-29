@@ -1,4 +1,4 @@
-//// Task.ts
+import { HappyWan } from "./AiProviders/Providers/HappyWan";
 import { makeAutoObservable, toJS, runInAction, makeObservable, observable, computed } from "mobx";
 import { getCurrentTimestampUTC, Shot } from "./Shot";
 import { notificationManager } from "./NotificationManager";
@@ -133,6 +133,7 @@ export class Task {
     }
 
     async check_status() {
+        if (HappyWan.owns(this)) return HappyWan.check(this);
         console.log("[TASK] CHECK STATUS", this);
         /*
         if(this.data.provider === "MediaKit") {

@@ -27,6 +27,7 @@ import { toJS } from "mobx";
 import { KlingNodeDefinition } from "./Nodes/KlingNode";
 import { ShotTasksNodeDefinition } from "./Nodes/ShotTasksNode";
 import { MergeNodeDefinition } from "./Nodes/MergeNode";
+// import { HappyWanNodeDefinition } from "./Nodes/HappyWanNode";
 import { SeedanceNodeDefinition } from "./Nodes/SeedanceNode";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faClapperboard, faCopy, faFileArrowDown, faFilm, faFloppyDisk, faPlus, faTerminal, faTrashCan } from "@fortawesome/free-solid-svg-icons";
@@ -51,6 +52,7 @@ export const nodeDefinitions = {
     gptNode: GptNodeDefinition,
     klingNode: KlingNodeDefinition,
     seedanceNode: SeedanceNodeDefinition,
+    // happyWanNode: HappyWanNodeDefinition, // Pending Alibaba account verification.
     tasksNode: ShotTasksNodeDefinition,
     mergeNode: MergeNodeDefinition,
     timelineNode: TimelineNodeDefinition,

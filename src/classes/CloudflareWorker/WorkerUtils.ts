@@ -4,6 +4,37 @@ import { Project } from "../fileSystem/Project";
 
 
 
+export class WorkerError extends Error {
+    readonly status: number;
+    readonly code?: string;
+    constructor(status: number, message: string, code?: string) {
+        super(message);
+        this.status = status;
+        this.code = code;
+    }
+}
+
+async function workerError(res: Response) {
+    const raw = await res.text();
+    let message = raw;
+    let code: string | undefined;
+    try {
+        const data = JSON.parse(raw);
+        const error = data?.error;
+        const detail = data?.message ?? error?.message;
+        const providerCode = data?.code ?? error?.code;
+        if (typeof providerCode === "string" || typeof providerCode === "number") {
+            code = String(providerCode);
+        }
+        message = [typeof error === "string" ? error : "", detail]
+            .filter((value, i, values) => typeof value === "string" && value && values.indexOf(value) === i)
+            .join(" — ");
+    } catch { /* plain text */ }
+    const reason = message || `HTTP ${res.status} ${res.statusText}`;
+    const description = code ? `${reason} [${code}]` : reason;
+    return new WorkerError(res.status, res.status === 401 ? description + ". Please sign in again." : description, code);
+}
+
 export async function postToWorker(
     payload: any,
     subpath: string,
@@ -23,8 +54,8 @@ export async function postToWorker(
         }
 
         const params = new URLSearchParams({
-            project_name: project.project_name,
-            folder: project.name,
+            ...(project.project_name?.trim() ? { project_name: project.project_name } : {}),
+            ...(project.name ? { folder: project.name } : {}),
             username,
             debug_log,
             ...additional_url_params,
@@ -50,7 +81,7 @@ export async function postToWorker(
         });
 
         if (!res.ok) {
-            throw new Error(await res.text());
+            throw await workerError(res);
         }
 
         // TRY TO READ COST FROM HEADERS
@@ -92,7 +123,8 @@ export async function postToWorker(
 
 export async function getFromWorker(
     subpath: string,
-    additional_url_params: Record<string, string> = {}
+    additional_url_params: Record<string, string> = {},
+    signal?: AbortSignal,
 ) {
     try {
         const params = new URLSearchParams(additional_url_params);
@@ -104,10 +136,11 @@ export async function getFromWorker(
 
         const res = await fetch(url, {
             method: "GET",
+            signal,
             credentials: "include",
         });
 
-        if (!res.ok) { throw new Error(await res.text()); }
+        if (!res.ok) { throw await workerError(res); }
         const contentType = res.headers.get("content-type") ?? "";
 
         if (contentType.includes("application/json")) {

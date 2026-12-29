@@ -26,10 +26,10 @@ const TaskView: React.FC<Props> = observer(({ project }) => {
                 for (const task of allTasks) { if (task.status == "failed") task.delete(); }
                 }}></SimpleButton>
             <SimpleButton label={"Delete Succeed"} onClick={() => {
-                for (const task of allTasks) { if (task.status == "succeed") task.delete(); }
+                for (const task of allTasks) { if (task.status == "succeed" || task.status === "succeeded") task.delete(); }
             }}></SimpleButton>
             <SimpleButton label={"Check ALL Submitted"} onClick={() => {
-                for (const task of allTasks) { if (task.status == "submitted" || task.status == "processing") task.check_status(); }
+                for (const task of allTasks) { if (task.status === "pending" || task.status == "submitted" || task.status == "processing") task.check_status(); }
             }}></SimpleButton>
 
             

@@ -19,6 +19,7 @@ interface Props {
 }
 
 const statusColors: Record<string, string> = {
+    pending: "orange",
     submitted: "gray",
     processing: "orange",
     running: "orange",
@@ -31,7 +32,7 @@ const TaskInfoCard: React.FC<Props> = observer(({ task, show_path = false }) => 
     const status = task.status;
     const color = statusColors[status] ?? "gray";
 
-    const loading = ["running", "processing"].includes(status);
+    const loading = ["pending", "running", "processing"].includes(status);
     const url = task.data?.url;
 
     const onDelete = useCallback(() => {
@@ -46,7 +47,7 @@ const TaskInfoCard: React.FC<Props> = observer(({ task, show_path = false }) => 
                     title={`
 ${task.id}
 ${task.data.provider} ${task.data?.geninfo?.draft ? "Draft Task" : ""}
-${task.data.cost ? `${task.data.cost.toFixed(2)}$` : "no cost"}
+${task.data.cost ? `${task.data.cost.toFixed(2)}$` : task.data.cost == null ? "unknown cost" : "0.00$"}
 
   Status:
 ${task.data.status}
@@ -84,6 +85,10 @@ ${task.data.status_message ?? "No status message"}
 
 
 
+                            {task.data.provider === ai_providers.ALIBABA && <>
+                                {task.data.status_message && <span className="text-danger">{task.data.status_message}</span>}
+                                {url && !task.result && <video controls width={160} src={url} />}
+                            </>}
                             {/**RESULTS PREVIEW */}
                             {task.result && (
                                 <MediaPreviewSmall media={task.result} />

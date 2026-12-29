@@ -2,6 +2,7 @@ import type { LocalImage } from "../fileSystem/LocalImage";
 import type { AIImageInput, AIMessage } from "./AI_message_utils";
 
 export const ai_providers = {
+  ALIBABA: "Alibaba",
   KLING: "kling",
   GPT: "gpt",
   GOOGLE: "google",

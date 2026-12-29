@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { HappyWan } from "../classes/AiProviders/Providers/HappyWan";
 import { TasksJson } from "../classes/Task";
 import { Project } from "../classes/fileSystem/Project";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -96,6 +97,10 @@ export const useWebSocketStore = create<WebSocketStore>((set, get) => ({
             if (message.type === "task_status") {
                 const task = TasksJson.getTaskById(message.data.id);
 
+                if (message.data.provider === "Alibaba") {
+                    if (task && HappyWan.owns(task)) void HappyWan.apply(task, message.data);
+                    return;
+                }
                 task?.update(message.data);
 
                 if (message.data.url) {
